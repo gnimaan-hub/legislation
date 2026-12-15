@@ -19,7 +19,8 @@ pas une consolidation officielle.
 
 ## Fichiers
 
-- `index.html` : la page (three.js r128 chargé depuis un CDN, une police Google Fonts). On tourne, on se déplace, on zoome et on vole d'une galaxie à l'autre.
+- `index.html` : la page. Bouton « Visite guidée » : une présentation animée de deux minutes, scène par scène.
+- `vendor/` : three.js r128 et OrbitControls (licence MIT), servis avec la page ; le CDN ne sert que de secours.
 - `donnees.json` : les textes, leur position, leurs liens (audit du 14-15 décembre 2026).
 
 Site statique : à ouvrir via un serveur (`python -m http.server`), pas en `file://`,

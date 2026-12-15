@@ -26,6 +26,8 @@ h1{font:300 clamp(24px,3vw,40px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 
 .gal{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;white-space:nowrap;font:600 15px/1 "Inter Tight",Inter,sans-serif;color:#fff;background:rgba(4,6,13,.78);border:1.5px solid var(--c);border-radius:999px;padding:6px 12px 6px 10px;box-shadow:0 2px 14px rgba(0,0,0,.6);will-change:transform}
 .gal i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:-1px;box-shadow:0 0 8px var(--c)}
 .gal small{font:500 12px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.gal.mini{padding:5px;border-width:1.5px}.gal.mini i{margin:0}.gal.mini .nm{display:none}
+.gal.mini:hover,.gal.mini:focus-visible{padding:6px 12px 6px 10px;z-index:20000!important}.gal.mini:hover i{margin-right:7px}.gal.mini:hover .nm{display:inline}
 .gal.on{background:var(--c);color:#05070f}.gal.on small{color:#05070f}
 .cod{position:absolute;left:0;top:0;white-space:nowrap;font:500 12.5px Inter,sans-serif;color:#fff;background:rgba(4,6,13,.7);border-radius:6px;padding:3px 7px;pointer-events:auto;cursor:pointer;will-change:transform}
 .anneau{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;display:none}
@@ -80,10 +82,26 @@ input[type=range]{width:100%;accent-color:var(--turq)}
 .type-t{border-left:3px solid var(--c);padding:2px 0 2px 10px;margin:12px 0}
 .type-t b{display:block;font-size:14px}
 .type-t span{color:var(--mute);font-size:13px}
+#pres{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(700px,calc(100vw - 24px));z-index:6;background:rgba(6,9,20,.9);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:18px 20px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#pres[hidden]{display:none}
+#pres .pn{font:500 12.5px Inter,sans-serif;color:var(--turq);margin-bottom:4px}
+#pres h2{font:500 clamp(20px,2.4vw,26px)/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 6px;color:var(--ink)}
+#pres p{margin:0;font-size:clamp(15px,1.4vw,17px);line-height:1.5;color:#d5dcec;min-height:3em}
+#pres .pbar{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin:14px 0 10px;overflow:hidden}
+#pres .pbar i{display:block;height:100%;width:0;background:var(--turq)}
+#pres .pb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#pres .pb button{font:500 13.5px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer}
+#pres .pb .fin{margin-left:auto;background:none}
+#pres .fond{transition:opacity .5s}
+#rose #lancer,#lancer2{font:500 14px Inter,sans-serif;background:var(--turq);color:#032;border:0;border-radius:999px;padding:10px 16px;min-height:40px;cursor:pointer}
+#lancer2{border-radius:10px;margin:0 0 14px}
+body.pres aside,body.pres #ouvrir,body.pres #rose,body.pres #fiche,body.pres #bulle,body.pres #chiffres{display:none!important}
+@media(max-width:820px){#pres{bottom:10px;padding:14px 14px 10px}#pres p{min-height:0}}
 #fiche{position:fixed;left:max(16px,2vw);bottom:66px;width:min(460px,calc(100vw - 32px));max-height:50vh;overflow:auto;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:16px;z-index:4;display:none}
 #fiche.on{display:block}
 #fiche h3{font:500 17px/1.3 Inter,sans-serif;margin:0 30px 6px 0}
 #fiche .meta{color:var(--mute);font-size:13px}
+#fiche .expli{background:rgba(255,255,255,.05);border-radius:8px;padding:8px 10px;margin:10px 0 0}#fiche .expli b{color:var(--ink);font-weight:600}
 #fiche .rel{margin-top:10px}
 #fiche .rel b{font-size:13px;font-weight:600}
 #fiche .rel button{display:block;text-align:left;background:none;border:0;color:var(--ink);font:13px/1.35 Inter,sans-serif;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line)}
@@ -95,7 +113,9 @@ input[type=range]{width:100%;accent-color:var(--turq)}
 .note{font-size:12.5px;color:var(--mute);margin-top:6px}
 @media(max-width:820px){
  #tete{max-width:calc(100vw - 32px)}
- aside{top:auto;left:8px;right:8px;width:auto;height:62vh;transform:translateY(110%);transition:transform .25s}
+ h1{font-size:21px;margin-bottom:4px}
+ #chiffres{gap:2px 14px}#chiffres b{font-size:15px}#chiffres span{font-size:11.5px}#chiffres div:nth-child(n+4){display:none}
+ aside{top:auto;left:8px;right:8px;width:auto;height:52vh;transform:translateY(110%);transition:transform .25s}
  aside.on{transform:none}
  #ouvrir{display:block}
  .gal{font-size:13px;padding:5px 9px}.gal small{display:none}
@@ -111,7 +131,7 @@ input[type=range]{width:100%;accent-color:var(--turq)}
  <h1>L'univers de la législation djiboutienne</h1>
  <div id="chiffres"></div>
 </div>
-<div id="rose"><button id="recentrer">Vue d'ensemble</button><button id="tourner" aria-pressed="true">Rotation</button></div>
+<div id="rose"><button id="lancer">Visite guidée</button><button id="recentrer">Vue d'ensemble</button><button id="tourner" aria-pressed="true">Rotation</button></div>
 <div id="charge">Chargement des textes du Journal officiel…</div>
 <aside id="panneau" aria-label="Exploration">
  <input id="q" type="search" placeholder="Chercher : 133/AN/05, code pénal…" autocomplete="off" aria-label="Chercher un texte par numéro ou par titre">
@@ -125,6 +145,7 @@ input[type=range]{width:100%;accent-color:var(--turq)}
  </div>
 
  <section class="page" id="p-lire" role="tabpanel" aria-labelledby="t-lire">
+  <button id="lancer2">Lancer la visite guidée (2 min)</button>
   <h2>Comment l'univers est construit</h2>
   <p class="intro">Chaque <b>étoile</b> est un texte publié au Journal officiel de Djibouti : loi, décret, arrêté… Chaque <b>galaxie</b> regroupe les textes d'un même domaine du droit (justice, finances, santé…).</p>
   <p class="intro">Dans une galaxie, les textes sont rangés <b>du plus ancien, au centre, au plus récent, au bord</b>, en spirale. Plus une étoile est grosse, plus le texte compte : les lois, et les textes souvent modifiés, appliqués ou cités.</p>
@@ -184,11 +205,21 @@ input[type=range]{width:100%;accent-color:var(--turq)}
 <button id="ouvrir" aria-controls="panneau" aria-expanded="false">Explorer</button>
 <section id="fiche" aria-live="polite"><button id="fermer" aria-label="Fermer la fiche">×</button><div id="fc"></div></section>
 <div id="bulle"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<section id="pres" hidden aria-live="polite" aria-label="Visite guidée">
+ <div class="fond"><div class="pn" id="pn"></div><h2 id="pt"></h2><p id="px"></p></div>
+ <div class="pbar"><i id="pbar"></i></div>
+ <div class="pb"><button id="p-prec">Précédent</button><button id="p-pause">Pause</button><button id="p-suiv">Suivant</button><button id="p-fin" class="fin">Quitter la visite</button></div>
+</section>
+<script src="vendor/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+<script src="vendor/OrbitControls.js"></script>
+<script>window.THREE&&THREE.OrbitControls||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"><\/script>')</script>
 <script>
-{
+(()=>{
 const $=s=>document.querySelector(s);
+const panne=m=>{const c=$('#charge');if(c)c.innerHTML='<div style="max-width:440px;padding:24px;text-align:center"><p style="color:#eef2fb;font-size:17px;margin:0 0 8px">L\'univers n\'a pas pu s\'afficher.</p><p style="margin:0 0 16px">'+m+'</p><button onclick="location.reload()" style="font:500 15px Inter,sans-serif;background:#2ad4c9;color:#032;border:0;border-radius:10px;padding:10px 16px;cursor:pointer">Réessayer</button></div>'};
+if(!window.THREE||!THREE.OrbitControls){panne('La bibliothèque d\'affichage 3D n\'a pas pu être chargée : la connexion a peut-être été interrompue.');return}
+try{const c=document.createElement('canvas');if(!(c.getContext('webgl')||c.getContext('experimental-webgl')))throw 0}catch(e){panne('Ce navigateur ou cet appareil n\'affiche pas la 3D (WebGL désactivé). Essayez un navigateur récent, ou un autre appareil.');return}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n.toLocaleString('fr-FR');
 const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -204,8 +235,10 @@ const NATC=['#ffffff','#ffd166','#ff9f5a','#2ad4c9','#7fd17a','#6e8cff','#b48cff
 const PORTL=['réglementaire','budgétaire','ratification'];const PORTC=['#2ad4c9','#e7a95a','#b48cff'];
 const NOTEC={A:'#2ad4c9',B:'#8bd36b',C:'#e7c95a',D:'#ff9f5a',E:'#ff5c5c','':'#3b4257'};
 const filtres={epoque:new Set([0,1]),etat:new Set([0,1,2,3,4]),nature:new Set([0,1,2,3,4,5,6,7,8,9])};
-const MODES=[['domaine','Domaine'],['etat','État'],['nature','Nature'],['epoque','Époque'],['portee','Type'],['note','Note']];
-function couleur(i){const t=T[i];switch(mode){case'etat':return ETATC[t[6]];case'nature':return NATC[t[4]];case'epoque':return EPOQC[t[5]];case'portee':return PORTC[t[7]];case'note':return NOTEC[t[10]]??NOTEC[''];default:return domC[t[8][0]]}}
+const MODES=[['domaine','Domaine'],['age','Âge'],['etat','État'],['nature','Nature'],['epoque','Époque'],['portee','Type'],['note','Note']];
+const AGEC=['#6a3fb5','#3f6fd8','#2aa7d4','#2ad4a0','#a8e05a','#f2d14b'],AGEA=[1880,1918,1946,1977,2000,2026];
+function couleurAge(a){a=Math.max(1880,Math.min(2026,a||1977));let k=0;while(k<AGEA.length-2&&a>AGEA[k+1])k++;const u=(a-AGEA[k])/(AGEA[k+1]-AGEA[k]),c0=new THREE.Color(AGEC[k]),c1=new THREE.Color(AGEC[k+1]);return '#'+c0.lerp(c1,u).getHexString()}
+function couleur(i){const t=T[i];switch(mode){case'age':return couleurAge(t[3]);case'etat':return ETATC[t[6]];case'nature':return NATC[t[4]];case'epoque':return EPOQC[t[5]];case'portee':return PORTC[t[7]];case'note':return NOTEC[t[10]]??NOTEC[''];default:return domC[t[8][0]]}}
 function hsl(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)}
 
 // ── scène ──
@@ -214,11 +247,11 @@ const rendu=new THREE.WebGLRenderer({antialias:true});rendu.setPixelRatio(Math.m
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x04060d,0.00007);
 const cam=new THREE.PerspectiveCamera(55,1,5,60000);
 const ctl=new THREE.OrbitControls(cam,rendu.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.rotateSpeed=.55;ctl.zoomSpeed=1.1;ctl.screenSpacePanning=true;ctl.autoRotate=!reduit;ctl.autoRotateSpeed=.35;ctl.minDistance=40;ctl.maxDistance=20000;
-ctl.addEventListener('start',()=>{arreterRotation()});
+ctl.addEventListener('start',()=>{arreterRotation();if(pres&&!pres.pause)$('#p-pause').click()});
 function arreterRotation(){ctl.autoRotate=false;$('#tourner').setAttribute('aria-pressed','false')}
-const decal=()=>innerWidth>820?380:0;
-function taille(){const W=innerWidth,H=innerHeight;rendu.setSize(W,H);cam.aspect=(W+decal())/H;cam.setViewOffset(W+decal(),H,decal(),0,W,H);cam.updateProjectionMatrix();if(pts)pts.material.uniforms.echelle.value=H*rendu.getPixelRatio()/2/Math.tan(cam.fov*Math.PI/360)}
-addEventListener('resize',taille);
+const decal=()=>innerWidth>820&&!document.body.classList.contains('pres')?380:0;
+function taille(){const W=innerWidth,H=innerHeight;rendu.setSize(W,H);const bas=document.body.classList.contains('pres')?Math.min(H*.4,($('#pres').offsetHeight||170)+30):0;cam.aspect=(W+decal())/(H+bas);cam.setViewOffset(W+decal(),H+bas,decal(),bas,W,H);cam.updateProjectionMatrix();if(pts)pts.material.uniforms.echelle.value=H*rendu.getPixelRatio()/2/Math.tan(cam.fov*Math.PI/360)}
+addEventListener('resize',()=>{taille();tailles=null});
 
 // fond d'étoiles lointaines
 {const g=new THREE.BufferGeometry(),n=3000,p=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*6.283,r=26000+Math.random()*8000,s=Math.sqrt(1-u*u);p[i*3]=r*s*Math.cos(a);p[i*3+1]=r*s*Math.sin(a);p[i*3+2]=r*u}g.setAttribute('position',new THREE.BufferAttribute(p,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x8090b0,size:1.2,sizeAttenuation:false,fog:false})))}
@@ -249,10 +282,10 @@ function calcVis(){for(let i=0;i<N;i++){const t=T[i];vis[i]=(t[3]<=anneeMax||t[3
 function calcDim(){dim.fill(0);if(sel>=0){dim.fill(1);dim[sel]=0;for(const [j] of adj[sel])dim[j]=0}else if(focus){for(let i=0;i<N;i++)dim[i]=focus.test(i)?0:1}else if(domSel>=0){for(let i=0;i<N;i++)if(!T[i][8].includes(domSel))dim[i]=1}}
 function majLiens(){
  for(let r=0;r<5;r++){const liste=r===4?D.tensions:D.liens,pos=[];
-  if(montre[r]&&sel<0)for(const l of liste){if(r<4&&l[2]!==r)continue;const a=l[0],b=l[1];if(!vis[a]||!vis[b])continue;if((domSel>=0||focus)&&dim[a]&&dim[b])continue;pos.push(P[a*3],P[a*3+1],P[a*3+2],P[b*3],P[b*3+1],P[b*3+2])}
+  if(montre[r]&&sel<0)for(const l of liste){if(r<4&&l[2]!==r)continue;const a=l[0],b=l[1];if(!vis[a]||!vis[b])continue;if(focus&&(dim[a]||dim[b]))continue;if(domSel>=0&&dim[a]&&dim[b])continue;pos.push(P[a*3],P[a*3+1],P[a*3+2],P[b*3],P[b*3+1],P[b*3+2])}
   lignes[r].geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));lignes[r].geometry=g}
  const pos=[],col=[],c=new THREE.Color();
- if(sel>=0)for(const [j,r] of adj[sel]){if(!vis[j])continue;c.set(relCoul[r]);pos.push(P[sel*3],P[sel*3+1],P[sel*3+2],P[j*3],P[j*3+1],P[j*3+2]);col.push(c.r,c.g,c.b,c.r,c.g,c.b)}
+ if(sel>=0)for(const [j,r] of adj[sel]){if(!vis[j]||pres&&!montre[r])continue;c.set(relCoul[r]);pos.push(P[sel*3],P[sel*3+1],P[sel*3+2],P[j*3],P[j*3+1],P[j*3+2]);col.push(c.r,c.g,c.b,c.r,c.g,c.b)}
  lignesSel.geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));lignesSel.geometry=g;
 }
 function toutMaj(){calcDim();majAlpha();majLiens()}
@@ -261,27 +294,35 @@ function toutMaj(){calcDim();majAlpha();majLiens()}
 let labs=[],codLabs=[];const anneaux=[document.createElement('div'),document.createElement('div')];
 function etiquettes(){
  const e=$('#etiq');
- labs=D.domaines.map((g,k)=>{const d=document.createElement('div');d.className='gal';d.style.setProperty('--c',domC[k]);d.innerHTML='<i></i>'+esc(g.nom.split(',')[0])+'<small>'+fmt(g.n)+'</small>';d.addEventListener('click',()=>choisirDom(k));e.appendChild(d);return d});
+ labs=D.domaines.map((g,k)=>{const d=document.createElement('div');d.className='gal';d.style.setProperty('--c',domC[k]);d.innerHTML='<i></i><span class="nm">'+esc(g.nom.split(',')[0])+'<small>'+fmt(g.n)+'</small></span>';d.title=g.nom+' : '+fmt(g.n)+' textes';d.addEventListener('click',()=>choisirDom(k));e.appendChild(d);return d});
  codLabs=D.codes.filter(c=>c.disponible||c.i>=0).map(c=>{const d=document.createElement('div');d.className='cod';d.textContent=c.nom;d.addEventListener('click',()=>{choisir(c.i);allerA(c.i)});e.appendChild(d);return [c.i,d]});
  for(const a of anneaux){a.className='anneau';e.appendChild(a)}anneaux[1].style.opacity=.6;
 }
 const v3=new THREE.Vector3();
 function projeter(x,y,z){v3.set(x,y,z).project(cam);if(v3.z>1||v3.z<-1)return null;return[(v3.x+1)/2*innerWidth,(1-v3.y)/2*innerHeight,v3.z]}
 let tailles=null;
+let zones=[];
+function zonesInterdites(){zones=['#tete','#rose','#pres'].map(s=>$(s)).map(e=>e&&e.getBoundingClientRect()).filter(r=>r&&r.width>0).map(r=>[r.left-4,r.top-4,r.right+4,r.bottom+4]);
+ const a=$('#panneau');if(a){const r=a.getBoundingClientRect();if(r.top<innerHeight-2&&r.width)zones.push([r.left-4,r.top-4,r.right,r.bottom])}}
+const coupe=(r,z)=>r[0]<z[2]&&r[2]>z[0]&&r[1]<z[3]&&r[3]>z[1];
 function majEtiquettes(){
+ zonesInterdites();
  const cp=cam.position,ech=innerHeight/2/Math.tan(cam.fov*Math.PI/360);
- if(!tailles)tailles=labs.map(d=>[d.offsetWidth,d.offsetHeight]);
+ if(!tailles){labs.forEach(d=>d.classList.remove('mini'));tailles=labs.map(d=>[d.offsetWidth,d.offsetHeight])}
  const ordre=D.domaines.map((g,k)=>k).sort((a,b)=>(b===domSel)-(a===domSel)||D.domaines[b].n-D.domaines[a].n),poses=[];
  for(const k of ordre){const g=D.domaines[k],d=labs[k],p=projeter(g.x,g.y,g.z);if(!p){d.style.display='none';continue}
   const dist=cp.distanceTo(v3.set(g.x,g.y,g.z)),pr=g.r*ech/dist,sc=Math.max(.85,Math.min(1.2,3000/dist));
-  const w=tailles[k][0]*sc,h=tailles[k][1]*sc,x=p[0],y=dist<g.r*1.5?p[1]:Math.max(h,p[1]-Math.min(pr*.75,160)-h/2);
-  const r=[x-w/2-3,y-h/2-3,x+w/2+3,y+h/2+3];
-  const gene=poses.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);
-  if(gene&&k!==domSel){d.style.display='none';continue}poses.push(r);
+  let w=tailles[k][0]*sc,h=tailles[k][1]*sc,y=dist<g.r*1.5?p[1]:Math.max(h,p[1]-Math.min(pr*.75,160)-h/2);
+  let x=Math.min(innerWidth-w/2-6,Math.max(w/2+6,p[0]));
+  let r=[x-w/2-3,y-h/2-3,x+w/2+3,y+h/2+3],mini=false;
+  if(k!==domSel&&(poses.some(q=>coupe(r,q))||zones.some(z=>coupe(r,z)))){
+   x=p[0];w=h=22*sc;r=[x-w/2,y-h/2,x+w/2,y+h/2];mini=true;
+   if(poses.some(q=>coupe(r,q))||zones.some(z=>coupe(r,z))||x<0||x>innerWidth){d.style.display='none';continue}}
+  poses.push(r);d.classList.toggle('mini',mini);
   d.style.display='';d.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%) scale('+sc.toFixed(2)+')';d.style.zIndex=Math.round(10000-dist/10);
   d.style.opacity=domSel>=0&&domSel!==k?.55:1;d.classList.toggle('on',domSel===k)}
- for(const [i,d] of codLabs){const x=P[i*3],y=P[i*3+1],z=P[i*3+2],dist=cp.distanceTo(v3.set(x,y,z));const p=(dist<2200||i===sel)&&vis[i]&&!(sel>=0&&dim[i])?projeter(x,y,z):null;if(!p){d.style.display='none';continue}d.style.display='';d.style.transform='translate('+p[0]+'px,'+(p[1]-14)+'px) translate(-50%,-100%)'}
- [sel,survol].forEach((i,n)=>{const a=anneaux[n];const p=i>=0?projeter(P[i*3],P[i*3+1],P[i*3+2]):null;if(!p){a.style.display='none';return}a.style.display='block';a.style.transform='translate('+p[0]+'px,'+p[1]+'px)'});
+ for(const [i,d] of codLabs){const x=P[i*3],y=P[i*3+1],z=P[i*3+2],dist=cp.distanceTo(v3.set(x,y,z));const p=(dist<2200||i===sel)&&vis[i]&&!(sel>=0&&dim[i])?projeter(x,y,z):null;if(!p||zones.some(z=>p[0]>z[0]-60&&p[0]<z[2]+60&&p[1]>z[1]&&p[1]<z[3]+30)){d.style.display='none';continue}d.style.display='';d.style.transform='translate('+p[0]+'px,'+(p[1]-14)+'px) translate(-50%,-100%)'}
+ (pres&&pres.marques||[sel,survol]).forEach((i,n)=>{const a=anneaux[n];const p=i>=0?projeter(P[i*3],P[i*3+1],P[i*3+2]):null;if(!p){a.style.display='none';return}a.style.display='block';a.style.transform='translate('+p[0]+'px,'+p[1]+'px)'});
 }
 
 // ── choix d'étoile à l'écran ──
@@ -318,6 +359,8 @@ function choisir(i){sel=i;toutMaj();const f=$('#fiche');if(i<0){f.classList.remo
  const ordre=['abroge','abrogé par','modifie','modifié par','applique','appliqué par','tension','cite','cité par'];
  const lib={'abroge':'Abroge','abrogé par':'Abrogé par','modifie':'Modifie','modifié par':'Modifié par','applique':"Texte d'application de",'appliqué par':"Textes d'application",'tension':'Tension avec','cite':'Cite','cité par':'Cité par'};
  let h='<h3>'+esc(t[11])+'</h3><div class="meta">'+esc(t[3]||'date inconnue')+' · '+esc(D.natures[t[4]])+' · '+esc(EPOQL[t[5]])+' · '+esc(ETATL[D.etats[t[6]]])+(t[10]?' · note '+esc(t[10]):'')+'</div><div class="meta">Domaines : '+esc(doms.join(', '))+'</div>';
+ h+='<p class="meta expli"><b>'+esc(ETATL[D.etats[t[6]]])+'</b> : '+esc(EXPL.etat[t[6]])+(t[10]?'<br><b>Note '+esc(t[10])+'</b> : '+esc(EXPL.note[t[10]])+' Cette note de fragilité va de A (solide) à E (fragile).':'')+'</p>';
+ if(!adj[i].length)h+='<p class="meta">Aucun lien repéré avec d\'autres textes : ni abrogation, ni modification, ni texte d\'application, ni citation.</p>';
  if(t[12])h+='<p class="meta" style="color:#ff9f8f">Abrogé par l\'art. L.800-1 du Code de procédure civile de 2018 ; le Journal officiel en ligne ne le signale pas.</p>';
  if(code)h+='<p class="meta">Code : note '+esc(code.note??'—')+' '+esc(code.lettre??'')+', '+fmt(code.articles||0)+' articles, texte de référence : '+esc(code.source)+'.'+(code.consolidation?' '+esc(code.consolidation):'')+'</p>';
  for(const g of ordre){const l=groupes[g];if(!l)continue;h+='<div class="rel"><b>'+esc(lib[g])+' ('+l.length+')</b>'+l.slice(0,12).map(j=>'<button data-i="'+j+'">'+esc(T[j][11].slice(0,120))+'</button>').join('')+(l.length>12?'<div class="meta">… et '+(l.length-12)+' autres</div>':'')+'</div>'}
@@ -352,6 +395,7 @@ const EXPL={
  note:{A:"La plus solide : publié en entier, à jour, appliqué.",B:"Solide, avec un ou deux points d'attention.",C:"Fragile : plusieurs défauts cumulés.",D:"Très fragile.",E:"Le plus fragile : défauts nombreux, souvent une contradiction.",'':"Non noté : seuls les lois, ordonnances, délibérations et décrets réglementaires présumés en vigueur reçoivent une note."}
 };
 const INTRO={
+ age:"Du plus ancien (violet) au plus récent (jaune). Dans chaque galaxie, les textes anciens sont au centre et les récents au bord : avec cette couleur, la spirale se lit d'un coup d'œil, et l'on voit quels domaines vivent encore sur des textes anciens.",
  domaine:"Chaque couleur est une galaxie, c'est-à-dire un domaine du droit. Cliquez sur un domaine pour y voler et voir ses textes les plus importants.",
  etat:"L'état indique si le texte s'applique encore, d'après les textes publiés après lui. Le détail est dans l'onglet « État présumé ».",
  nature:"La nature indique qui a pris le texte et quel est son poids : loi, décret, arrêté… Le détail est dans l'onglet « Nature ».",
@@ -366,6 +410,7 @@ function categories(m){
   case'nature':return D.natures.map((n,k)=>({lib:n,c:NATC[k],ex:EXPL.nature[k],test:i=>T[i][4]===k,ens:filtres.nature,k}));
   case'epoque':return EPOQL.map((n,k)=>({lib:n,c:EPOQC[k],ex:EXPL.epoque[k],test:i=>T[i][5]===k,ens:filtres.epoque,k}));
   case'portee':return PORTL.map((n,k)=>({lib:n,c:PORTC[k],ex:EXPL.portee[k],test:i=>T[i][7]===k,k}));
+  case'age':return[['avant 1918',1880,1917,"Les premiers textes de la colonie : organisation du territoire, douanes, ports."],['1918 – 1945',1918,1945,"Entre-deux-guerres et Seconde Guerre mondiale : la Côte française des Somalis."],['1946 – 1976',1946,1976,"Après-guerre jusqu'à l'indépendance : le Territoire, puis le Territoire français des Afars et des Issas. La période la plus fournie."],['1977 – 1999',1977,1999,"Les premières décennies de la République de Djibouti : les institutions et les premiers codes."],['2000 – 2026',2000,2026,"Le droit récent : nouveaux codes (civil, procédure civile…), réformes économiques et numériques."]].map(([lib,a,b,ex],k)=>({lib,c:couleurAge((a+b)/2),ex,test:i=>T[i][3]>=a&&T[i][3]<=b,k}));
   case'note':return NOTES.map((n,k)=>({lib:n?'note '+n:'non noté',c:NOTEC[n],ex:EXPL.note[n],test:i=>T[i][10]===n,k}));
   default:return D.domaines.map((g,k)=>({lib:g.nom,c:domC[k],test:i=>T[i][8][0]===k,k,dom:true}));
  }
@@ -434,10 +479,76 @@ $('#jouer').addEventListener('click',()=>{if(jeu){clearInterval(jeu);jeu=null;$(
 const ouv=$('#ouvrir');ouv.addEventListener('click',()=>{const on=$('#panneau').classList.toggle('on');ouv.setAttribute('aria-expanded',on);ouv.textContent=on?'Fermer':'Explorer'});
 function fermerPanneauMobile(){if(innerWidth<=820){$('#panneau').classList.remove('on');ouv.setAttribute('aria-expanded','false');ouv.textContent='Explorer'}}
 
+// ── visite guidée ──
+let pres=null,dernierT=0;
+const DEF_LIENS=[true,false,true,false,true];
+function etatVisite(o={}){
+ filtres.epoque=new Set([0,1]);filtres.etat=new Set([0,1,2,3,4]);filtres.nature=new Set([0,1,2,3,4,5,6,7,8,9]);
+ anneeMax=o.annee??2026;$('#annee').value=anneeMax;$('#anlib').textContent='';calcVis();
+ const l=o.liens||[false,false,false,false,false];for(let r=0;r<5;r++)montre[r]=!!l[r];
+ for(const b of $('#liens').children)b.setAttribute('aria-pressed',montre[+b.dataset.i]);
+ changerMode(o.mode||'domaine');focus=o.focus||null;domSel=o.dom??-1;choisir(-1);if(o.sel>=0){sel=o.sel}
+ toutMaj();
+}
+const vueGlobale=()=>voler(C0,C0.clone().add(vueDep()));
+function versGalaxie(k,f=3.2){const g=D.domaines[k],c=new THREE.Vector3(g.x,g.y,g.z),dir=cam.position.clone().sub(ctl.target).normalize();voler(c,c.clone().add(dir.multiplyScalar(g.r*f)))}
+function versDeux(a,b){const pa=new THREE.Vector3(P[a*3],P[a*3+1],P[a*3+2]),pb=new THREE.Vector3(P[b*3],P[b*3+1],P[b*3+2]),c=pa.clone().add(pb).multiplyScalar(.5),dir=cam.position.clone().sub(ctl.target).normalize();voler(c,c.clone().add(dir.multiplyScalar(Math.max(600,pa.distanceTo(pb)*2.6))))}
+function scenes(){
+ const dk=k=>D.domaines.findIndex(g=>g.k===k),adm=Math.max(0,dk('administration')),jus=Math.max(0,dk('justice'));
+ let col=0,env=0;for(const t of T){if(t[5]===0)col++;if(t[6]===0)env++}const pc=Math.round(100*col/N);
+ const t0=D.tensions.find(t=>t[2]===0&&/exequatur/i.test(t[3]))||D.tensions.find(t=>t[2]===0);
+ const cp=D.codes.find(c=>/^code pénal$/i.test(c.nom));
+ const S=[
+  {titre:"L'univers de la législation djiboutienne",texte:"Chaque point lumineux est un texte publié au Journal officiel de Djibouti : "+fmt(N)+" lois, décrets, arrêtés et décisions, de 1880 à aujourd'hui. Chaque nuage de couleur est une galaxie : il regroupe les textes d'un même domaine du droit.",duree:12000,rot:true,
+   entrer(){etatVisite();vueGlobale()}},
+  {titre:"Un siècle et demi de textes",texte:"Regardez l'univers se remplir, année après année. En ocre, les textes de l'époque coloniale ; en turquoise, ceux publiés depuis l'indépendance, le 27 juin 1977.",duree:17000,rot:true,
+   entrer(){etatVisite({mode:'epoque',annee:1880});vueGlobale()},
+   tick(u){const a=Math.min(2026,1880+Math.floor(u*1.08*146));if(a!==anneeMax){anneeMax=a;calcVis();toutMaj()}$('#pt').textContent='Un siècle et demi de textes : '+a}},
+  {titre:pc+" % des textes datent d'avant 1977",texte:"Beaucoup n'ont jamais été abrogés expressément. Souvent dépassés, ils restent pourtant au Journal officiel : personne ne peut dire avec certitude s'ils s'appliquent encore.",duree:12000,rot:true,
+   entrer(){etatVisite({mode:'epoque',focus:{cle:'epoque:0',test:i=>T[i][5]===0,lib:EPOQL[0]}})}},
+  {titre:"La plus grande galaxie : l'administration",texte:fmt(D.domaines[adm].n)+" textes organisent les ministères, les services publics et la fonction publique. Plus une étoile est grosse, plus le texte compte : les lois, et les textes souvent modifiés, appliqués ou cités.",duree:12000,
+   entrer(){etatVisite({dom:adm});versGalaxie(adm,2.9)}},
+  {titre:"La justice et ses codes",texte:"Les étiquettes blanches sont les codes : Code pénal, Code de procédure civile, Code de procédure pénale… Ce sont les textes de référence que juges et avocats consultent chaque jour.",duree:12000,
+   entrer(){etatVisite({dom:jus});versGalaxie(jus,2.4)}},
+  {titre:"Les textes se répondent",texte:"Un trait relie deux textes quand l'un en abroge un autre (rouge), le modifie (ocre) ou en précise l'application (turquoise). Les galaxies les plus proches sont celles dont les textes se répondent le plus.",duree:14000,rot:true,
+   entrer(){etatVisite({liens:[true,true,true,false,false]});vueGlobale()}},
+  {titre:"Ce texte s'applique-t-il encore ?",texte:"Le Journal officiel publie les textes, mais ne dit pas lesquels ont cessé de s'appliquer. L'analyse le déduit des textes publiés ensuite : turquoise, présumé en vigueur ("+fmt(env)+" textes) ; ocre, modifié ; rouge, abrogé ; gris, budget d'une année passée.",duree:15000,rot:true,
+   entrer(){etatVisite({mode:'etat'});vueGlobale()}}];
+ if(t0)S.push({titre:"Quand deux textes se contredisent",texte:"Pour faire appel d'une même décision de justice, le Code de procédure civile donne 15 jours, le Code de commerce 2 mois. Lequel suivre ? L'analyse a relevé "+D.tensions.length+" tensions de ce genre entre des textes.",duree:15000,
+   entrer(){etatVisite({liens:[false,false,false,false,true],focus:{cle:'visite',test:i=>i===t0[0]||i===t0[1],lib:''}});pres.marques=[t0[0],t0[1]];versDeux(t0[0],t0[1])}});
+ if(cp)S.push({titre:"Des codes qui ne sont pas à jour",texte:"En 2009, une loi a complété l'article 333 du Code pénal, sur les mutilations génitales féminines. Mais la version du code qui circule ne contient pas ce changement : qui lit le code seul est induit en erreur.",duree:14000,
+   entrer(){etatVisite({liens:[false,false,false,false,true],sel:cp.i});allerA(cp.i,650)}});
+ S.push({titre:"À quoi sert cette analyse ?",texte:"À repérer les textes à abroger, les codes à mettre à jour et les contradictions à lever ; à aider citoyens, juristes et administrations à savoir quelle règle s'applique ; à donner à l'assistant Amiin une base de textes fiable. Ici, chaque loi et décret en vigueur reçoit une note de solidité, de A (turquoise) à E (rouge).",duree:17000,rot:true,
+   entrer(){etatVisite({mode:'note'});vueGlobale()}},
+  {titre:"À vous d'explorer",texte:"Cherchez une loi par son numéro ou son titre, cliquez sur une galaxie ou sur une étoile. Les onglets du panneau expliquent chaque couleur.",duree:10000,rot:true,
+   entrer(){etatVisite();vueGlobale()}});
+ return S;
+}
+function allerScene(k){if(!pres)return;pres.k=Math.max(0,Math.min(pres.S.length-1,k));pres.t=0;pres.marques=null;const sc=pres.S[pres.k];
+ $('#pn').textContent='Visite guidée · '+(pres.k+1)+' / '+pres.S.length;$('#pt').textContent=sc.titre;$('#px').textContent=sc.texte;
+ $('#p-prec').disabled=pres.k===0;$('#p-suiv').textContent=pres.k===pres.S.length-1?'Terminer':'Suivant';
+ ctl.autoRotate=false;sc.entrer()}
+function lancerVisite(){fermerPanneauMobile();if(jeu){clearInterval(jeu);jeu=null;$('#jouer').textContent="Voir l'univers naître"}
+ pres={S:scenes(),k:0,t:0,pause:false};document.body.classList.add('pres');$('#pres').hidden=false;taille();$('#p-pause').textContent='Pause';tailles=null;allerScene(0);$('#p-suiv').focus()}
+function quitterVisite(){if(!pres)return;pres=null;document.body.classList.remove('pres');$('#pres').hidden=true;taille();
+ etatVisite({liens:DEF_LIENS});majOnglet();tailles=null;vueGlobale();$('#lancer').focus()}
+function tickVisite(t){if(!pres){dernierT=t;return}const dt=Math.min(100,t-dernierT);dernierT=t;const sc=pres.S[pres.k];
+ if(!pres.pause&&!vol)pres.t+=dt;const u=Math.min(1,pres.t/sc.duree);if(sc.tick)sc.tick(u);$('#pbar').style.width=(100*(pres.k+u)/pres.S.length)+'%';
+ if(!vol&&sc.rot&&!pres.pause&&!reduit)ctl.autoRotate=true;
+ if(u>=1){if(pres.k<pres.S.length-1)allerScene(pres.k+1);else quitterVisite()}}
+$('#lancer').addEventListener('click',lancerVisite);$('#lancer2').addEventListener('click',lancerVisite);
+$('#p-prec').addEventListener('click',()=>allerScene(pres.k-1));
+$('#p-suiv').addEventListener('click',()=>{if(pres.k<pres.S.length-1)allerScene(pres.k+1);else quitterVisite()});
+$('#p-pause').addEventListener('click',e=>{pres.pause=!pres.pause;e.currentTarget.textContent=pres.pause?'Reprendre':'Pause';if(pres.pause)ctl.autoRotate=false});
+$('#p-fin').addEventListener('click',quitterVisite);
+addEventListener('keydown',e=>{if(!pres)return;
+ if(e.key==='Escape'){quitterVisite()}else if(e.key==='ArrowRight'){allerScene(pres.k+1)}else if(e.key==='ArrowLeft'){allerScene(pres.k-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){$('#p-pause').click()}else return;
+ e.preventDefault();e.stopImmediatePropagation()},true);
+
 // ── boucle ──
 function boucle(t){requestAnimationFrame(boucle);
  if(vol){const u=Math.min(1,(t-vol.t0)/1100),e=u<.5?4*u*u*u:1-(-2*u+2)**3/2;ctl.target.lerpVectors(vol.a,vol.b,e);cam.position.lerpVectors(vol.pa,vol.pb,e);if(u>=1)vol=null}
- ctl.update();rendu.render(scene,cam);majEtiquettes()}
+ tickVisite(t);ctl.update();rendu.render(scene,cam);majEtiquettes()}
 
 function demarrer(){
  T=D.textes;N=T.length;P=new Float32Array(N*3);vis=new Uint8Array(N).fill(1);dim=new Uint8Array(N);
@@ -470,8 +581,8 @@ function demarrer(){
 (async()=>{try{if(!window.THREE||!THREE.OrbitControls)throw new Error('three.js non chargé');const r=await fetch('donnees.json',{cache:'no-cache'});const lec=r.body.getReader();const parts=[];let n=0;
  for(;;){const {done,value}=await lec.read();if(done)break;parts.push(value);n+=value.length;$('#charge').textContent='Chargement des textes du Journal officiel… '+(n/1e6).toFixed(1)+' Mo'}
  const buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
- D=JSON.parse(new TextDecoder().decode(buf));demarrer()}catch(e){$('#charge').textContent='L\'univers n\'a pas pu être chargé ('+e.message+').'}})();
-}
+ D=JSON.parse(new TextDecoder().decode(buf));demarrer()}catch(e){panne('Les données n\'ont pas pu être chargées ('+esc(e.message)+').')}})();
+})();
 </script>
 </body>
 </html>
