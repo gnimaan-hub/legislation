@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Univers du droit djiboutien</title>
+<meta name="claude:search" content="Carte interactive de tous les textes réglementaires du Journal officiel de Djibouti, dessinée comme un univers : chaque domaine du droit est une galaxie et chaque texte une étoile. On zoome, on cherche un texte, on filtre par époque, état ou nature, et on voit les abrogations, modifications, textes d'application et citations qui relient les textes. Ciel nocturne, galaxies colorées, panneau d'exploration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04060d;--panel:rgba(9,13,26,.86);--ink:#eef2fb;--mute:#9aa6c2;--line:rgba(160,180,230,.16);--turq:#2ad4c9;--ocre:#e7a95a;--corail:#ff6b5b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}
+h1{font:300 clamp(24px,3vw,40px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+#tete{position:fixed;left:max(16px,2vw);top:max(12px,1.6vh);max-width:min(720px,calc(100vw - 400px));pointer-events:none;text-shadow:0 2px 12px #000}
+#tete p{margin:0;color:var(--mute);max-width:56ch}
+#chiffres{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+#chiffres div{display:flex;flex-direction:column}
+#chiffres b{font:500 clamp(17px,1.8vw,22px)/1.1 "Inter Tight",Inter,sans-serif}
+#chiffres span{font-size:13px;color:var(--mute)}
+aside{position:fixed;right:12px;top:12px;bottom:12px;width:350px;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;overflow:auto;padding:16px 16px 24px;z-index:2}
+aside h2{font:500 14px/1.3 Inter,sans-serif;color:var(--mute);margin:22px 0 8px}
+aside h2:first-child{margin-top:0}
+input[type=search]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+#res{margin-top:6px}
+#res button,.lst button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:14px/1.35 Inter,sans-serif;padding:7px 6px;border-radius:8px;cursor:pointer}
+#res button:hover,.lst button:hover{background:rgba(255,255,255,.07)}
+#res small,.lst small{color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chip{font:13px/1 Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:9px 12px;min-height:36px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#05070f;border-color:var(--ink)}
+.chip[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.row{display:flex;align-items:center;gap:10px}
+.annees{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--turq)}
+#jouer{font:500 14px Inter,sans-serif;background:var(--turq);color:#032;border:0;border-radius:10px;padding:10px 14px;min-height:40px;cursor:pointer}
+.barre{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 8px;align-items:center;font-size:13px}
+.barre .t{position:relative;padding:4px 6px;border-radius:6px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.barre .t::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--c);opacity:.28;border-radius:6px}
+.barre .t span{position:relative}
+.barre .n{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+#fiche{position:fixed;left:max(16px,2vw);bottom:16px;width:min(460px,calc(100vw - 32px));max-height:52vh;overflow:auto;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:16px;z-index:3;display:none}
+#fiche.on{display:block}
+#fiche h3{font:500 17px/1.3 Inter,sans-serif;margin:0 30px 6px 0}
+#fiche .meta{color:var(--mute);font-size:13px}
+#fiche .rel{margin-top:10px}
+#fiche .rel b{font-size:13px;font-weight:600}
+#fiche .rel button{display:block;text-align:left;background:none;border:0;color:var(--ink);font:13px/1.35 Inter,sans-serif;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line)}
+#fiche a{color:var(--turq)}
+#fermer{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer}
+#bulle{position:fixed;pointer-events:none;background:rgba(4,6,13,.92);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;max-width:340px;z-index:4;display:none}
+#charge{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);z-index:5}
+#ouvrir{display:none;position:fixed;right:12px;bottom:12px;z-index:3;font:500 15px Inter,sans-serif;background:var(--ink);color:#05070f;border:0;border-radius:999px;padding:12px 18px;min-height:44px}
+.note{font-size:12.5px;color:var(--mute);margin-top:6px}
+@media(max-width:820px){
+ #tete{max-width:calc(100vw - 32px)}
+ aside{top:auto;left:8px;right:8px;width:auto;height:62vh;transform:translateY(110%);transition:transform .25s}
+ aside.on{transform:none}
+ #ouvrir{display:block}
+ #tete p{display:none}
+ #fiche{bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="ciel" aria-label="Carte des textes du Journal officiel de Djibouti, par domaine"></canvas>
+<div id="tete">
+ <h1>L'univers de la législation djiboutienne</h1>
+ <div id="chiffres"></div>
+</div>
+<div id="charge">Chargement des textes du Journal officiel…</div>
+<aside id="panneau" aria-label="Exploration">
+ <h2>Lire la carte</h2>
+ <p class="note" style="margin-top:0">Chaque étoile est un texte du Journal officiel, chaque galaxie un domaine du droit. Au cœur des galaxies, les textes anciens ; au bord, les récents. Les ponts entre galaxies sont les textes qui touchent plusieurs domaines. Les plus grosses étoiles sont les lois et les textes les plus souvent modifiés, appliqués ou cités ; les cercles blancs, les codes. Cliquez sur une étoile pour voir ses liens, faites glisser et zoomez pour explorer.</p>
+ <h2>Chercher un texte</h2>
+ <input id="q" type="search" placeholder="Numéro ou mots du titre : 133/AN/05, code pénal…" autocomplete="off">
+ <div id="res"></div>
+ <h2>Couleur des étoiles</h2>
+ <div class="seg" id="modes"></div>
+ <div id="legende" class="seg" style="margin-top:8px"></div>
+ <h2>Liens tracés</h2>
+ <div class="seg" id="liens"></div>
+ <p class="note">Les abrogations, modifications et textes d'application sont tirés des titres et du corps des textes (environ 80 % de justesse pour les abrogations, relue sur 30 cas).</p>
+ <h2>Années</h2>
+ <div class="annees"><span id="a0">1880</span><input id="annee" type="range" min="1880" max="2026" value="2026" aria-label="Textes publiés jusqu'à l'année"><span id="a1">2026</span></div>
+ <div class="row" style="margin-top:8px"><button id="jouer">Voir l'univers naître</button><span class="note" id="anlib"></span></div>
+ <h2>Époque</h2>
+ <div class="seg" id="f-epoque"></div>
+ <h2>État présumé</h2>
+ <div class="seg" id="f-etat"></div>
+ <h2>Nature</h2>
+ <div class="seg" id="f-nature"></div>
+ <h2>Galaxies (domaines)</h2>
+ <div class="barre" id="doms"></div>
+ <h2>Domaines les plus liés entre eux</h2>
+ <div class="barre" id="paires"></div>
+ <p class="note">Abrogations, modifications et textes d'application d'un domaine vers un autre (citations exclues).</p>
+ <h2>Les codes</h2>
+ <div class="lst" id="codes"></div>
+ <h2>Tensions relevées</h2>
+ <div class="lst" id="tens"></div>
+ <p class="note">Contradictions, modifications jamais reportées dans un code, textes anciens jamais abrogés : verdicts de l'audit du 14-15 décembre 2026. Les actes individuels (nominations, agréments…) ne figurent pas sur la carte.</p>
+</aside>
+<button id="ouvrir" aria-controls="panneau" aria-expanded="false">Explorer</button>
+<section id="fiche" aria-live="polite"><button id="fermer" aria-label="Fermer la fiche">×</button><div id="fc"></div></section>
+<div id="bulle"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('fr-FR');
+const cv=$('#ciel'),cx=cv.getContext('2d');
+let D,T,N,X,Y,vis,dim,grille,view={x:0,y:0,s:1},sel=-1,survol=-1,domSel=-1,mode='domaine',anneeMax=2026,jeu=null,adj;
+const relCoul=['#ff5c5c','#e7a95a','#2ad4c9','#8fa3d9','#ff3fa4'];
+const relNom=['abrogations','modifications','application','citations','tensions'];
+const montre=[true,true,true,false,true];
+const ETATL={en_vigueur_presume:'en vigueur (présumé)',modifie:'modifié',remplace_presume:'remplacé (présumé)',abroge:'abrogé',effet_epuise:'effet épuisé'};
+const ETATC=['#2ad4c9','#e7a95a','#b48cff','#ff5c5c','#56607a'];
+const EPOQL=['coloniale (avant 1977)','djiboutienne'];const EPOQC=['#c79a63','#2ad4c9'];
+const NATC=['#ffffff','#ffd166','#ff9f5a','#2ad4c9','#7fd17a','#6e8cff','#b48cff','#ff7aa8','#7a8399','#56607a'];
+const PORTL=['réglementaire','budgétaire','ratification'];const PORTC=['#2ad4c9','#e7a95a','#b48cff'];
+const NOTEC={A:'#2ad4c9',B:'#8bd36b',C:'#e7c95a',D:'#ff9f5a',E:'#ff5c5c','':'#3b4257'};
+const filtres={epoque:new Set([0,1]),etat:new Set([0,1,2,3,4]),nature:new Set([0,1,2,3,4,5,6,7,8,9])};
+let domC=[];
+const MODES=[['domaine','Domaine'],['etat','État'],['nature','Nature'],['epoque','Époque'],['portee','Type'],['note','Note']];
+
+function couleur(i){const t=T[i];switch(mode){case'etat':return ETATC[t[6]];case'nature':return NATC[t[4]];case'epoque':return EPOQC[t[5]];case'portee':return PORTC[t[7]];case'note':return NOTEC[t[10]]??NOTEC[''];default:return domC[t[8][0]]}}
+// sprites lumineux par couleur
+const sprites=new Map();
+function sprite(c){let s=sprites.get(c);if(s)return s;s=document.createElement('canvas');s.width=s.height=32;const g=s.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(.18,c);r.addColorStop(.45,c+'55');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,32,32);sprites.set(c,s);return s}
+
+function taille(){const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0);dessiner()}
+const ecran=(x,y)=>[(x-view.x)*view.s+innerWidth/2,(y-view.y)*view.s+innerHeight/2];
+const monde=(px,py)=>[(px-innerWidth/2)/view.s+view.x,(py-innerHeight/2)/view.s+view.y];
+
+function calcVis(){for(let i=0;i<N;i++){const t=T[i];vis[i]=(t[3]<=anneeMax||t[3]===0&&anneeMax>=2026)&&filtres.epoque.has(t[5])&&filtres.etat.has(t[6])&&filtres.nature.has(t[4])?1:0}}
+function calcDim(){dim.fill(0);if(sel>=0){dim.fill(1);dim[sel]=0;for(const [j] of adj[sel])dim[j]=0}else if(domSel>=0){for(let i=0;i<N;i++)if(!T[i][8].includes(domSel))dim[i]=1}}
+
+let attente=false;function dessiner(){if(attente)return;attente=true;requestAnimationFrame(()=>{attente=false;rendu()})}
+function rendu(){
+ const W=innerWidth,H=innerHeight;cx.globalCompositeOperation='source-over';cx.fillStyle='#04060d';cx.fillRect(0,0,W,H);
+ if(!T)return;
+ // halos des galaxies
+ for(const [k,g] of D.domaines.entries()){const [x,y]=ecran(g.x,g.y),r=g.r*view.s*1.15;if(x+r<0||x-r>W||y+r<0||y-r>H)continue;const gr=cx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,domC[k]+(domSel===k?'40':'22'));gr.addColorStop(1,domC[k]+'00');cx.fillStyle=gr;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+ cx.globalCompositeOperation='lighter';
+ // liens
+ const L=D.liens,ls=sel>=0;
+ cx.lineWidth=ls?1.4:.7;
+ for(let r=0;r<5;r++){if(!montre[r]&&!(ls))continue;cx.strokeStyle=relCoul[r];cx.globalAlpha=ls?.9:(r===3?.10:r===4?.75:.32);cx.beginPath();let n=0;
+  const liste=r===4?D.tensions.map(t=>[t[0],t[1],4]):L;
+  for(const l of liste){if((r<4?l[2]:4)!==r)continue;const a=l[0],b=l[1];if(!vis[a]||!vis[b])continue;if(ls&&a!==sel&&b!==sel)continue;if(!ls&&!montre[r])continue;if(!ls&&domSel>=0&&dim[a]&&dim[b])continue;
+   const [x1,y1]=ecran(X[a],Y[a]),[x2,y2]=ecran(X[b],Y[b]);if(Math.max(x1,x2)<0||Math.min(x1,x2)>W||Math.max(y1,y2)<0||Math.min(y1,y2)>H)continue;
+   const mx=(x1+x2)/2-(y2-y1)*.15,my=(y1+y2)/2+(x2-x1)*.15;cx.moveTo(x1,y1);cx.quadraticCurveTo(mx,my,x2,y2);n++}
+  if(n)cx.stroke()}
+ cx.globalAlpha=1;
+ // étoiles
+ const k=Math.min(4,Math.sqrt(view.s/.11)),lum=Math.min(1,.25+5*view.s);
+ for(let i=0;i<N;i++){if(!vis[i])continue;const [x,y]=ecran(X[i],Y[i]);if(x<-20||x>W+20||y<-20||y>H+20)continue;
+  const t=T[i],c=couleur(i),z=Math.max(.9,t[9]*1.1*k);cx.globalAlpha=dim[i]?.08:((t[6]===3||t[6]===4)&&mode!=='etat'?.45:1)*(i===sel?1:lum);
+  if(z<2.2){cx.fillStyle=c;cx.fillRect(x-z/2,y-z/2,z,z)}else{const s=z*3.2;cx.drawImage(sprite(c),x-s/2,y-s/2,s,s)}}
+ cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+ // codes et sélection
+ cx.font='500 12px Inter,sans-serif';cx.textAlign='center';
+ for(const c of D.codes){const i=c.i;if(!vis[i]||dim[i]&&sel>=0)continue;const [x,y]=ecran(X[i],Y[i]);if(x<0||x>W||y<0||y>H)continue;cx.strokeStyle='#fff';cx.lineWidth=1.2;cx.beginPath();cx.arc(x,y,6+2*k,0,7);cx.stroke();if(view.s>view.s0*1.6||i===sel){cx.fillStyle='#fff';cx.fillText(c.nom,x,y-12-2*k)}}
+ for(const i of [sel,survol]){if(i<0)continue;const [x,y]=ecran(X[i],Y[i]);cx.strokeStyle=i===sel?'#fff':'#ffffffaa';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,10,0,7);cx.stroke()}
+ // noms des galaxies
+ cx.font='500 '+Math.round(Math.min(18,Math.max(12,13*k)))+'px "Inter Tight",Inter,sans-serif';
+ for(const [k2,g] of D.domaines.entries()){const [x,y]=ecran(g.x,g.y-g.r*1.05);if(x<-80||x>W+80||y<-20||y>H+20)continue;cx.globalAlpha=domSel>=0&&domSel!==k2?.35:1;cx.fillStyle='#000a';cx.fillText(g.nom.split(',')[0],x+1,y+1);cx.fillStyle=domC[k2];cx.fillText(g.nom.split(',')[0],x,y)}
+ cx.globalAlpha=1;
+}
+
+function construireGrille(){grille=new Map();for(let i=0;i<N;i++){const k=Math.floor(X[i]/25)+','+Math.floor(Y[i]/25);let c=grille.get(k);if(!c)grille.set(k,c=[]);c.push(i)}}
+function proche(px,py){const [wx,wy]=monde(px,py),r=Math.max(10/view.s,4),c0=Math.floor((wx-r)/25),c1=Math.floor((wx+r)/25),r0=Math.floor((wy-r)/25),r1=Math.floor((wy+r)/25);let best=-1,bd=r*r;
+ for(let a=c0;a<=c1;a++)for(let b=r0;b<=r1;b++){const c=grille.get(a+','+b);if(!c)continue;for(const i of c){if(!vis[i])continue;const d=(X[i]-wx)**2+(Y[i]-wy)**2-(T[i][9]>4?bd*.6:0);if(d<bd){bd=d;best=i}}}return best}
+
+// vue
+function cadrer(x0,y0,x1,y1,anim){const s=Math.min((innerWidth-(innerWidth>820?380:20))/(x1-x0),innerHeight/(y1-y0))*.9;const cible={x:(x0+x1)/2+(innerWidth>820?190/s:0),y:(y0+y1)/2,s};voler(cible,anim)}
+function voler(c,anim){const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!anim||reduit){Object.assign(view,c);dessiner();return}const d0={...view},t0=performance.now();
+ const pas=t=>{const u=Math.min(1,(t-t0)/650),e=u<.5?2*u*u:1-(-2*u+2)**2/2;view.x=d0.x+(c.x-d0.x)*e;view.y=d0.y+(c.y-d0.y)*e;view.s=Math.exp(Math.log(d0.s)+(Math.log(c.s)-Math.log(d0.s))*e);rendu();if(u<1)requestAnimationFrame(pas)};requestAnimationFrame(pas)}
+function allerA(i){const s=Math.max(view.s,view.s0*5);voler({x:X[i]+(innerWidth>820?190/s:0),y:Y[i],s},true)}
+
+// interactions
+const ptrs=new Map();let glisse=null,bouge=false;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);glisse={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};bouge=false;cv.classList.add('drag')});
+cv.addEventListener('pointermove',e=>{
+ if(ptrs.has(e.pointerId)){const p0=ptrs.get(e.pointerId);
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()],d0=Math.hypot(a[0]-b[0],a[1]-b[1]);ptrs.set(e.pointerId,[e.clientX,e.clientY]);const [c,d]=[...ptrs.values()],d1=Math.hypot(c[0]-d[0],c[1]-d[1]);if(d0>0)zoomer((c[0]+d[0])/2,(c[1]+d[1])/2,d1/d0);bouge=true;return}
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(glisse){const dx=e.clientX-glisse.x,dy=e.clientY-glisse.y;if(Math.abs(dx)+Math.abs(dy)>3)bouge=true;view.x=glisse.vx-dx/view.s;view.y=glisse.vy-dy/view.s;dessiner()}return}
+ if(!T)return;const i=proche(e.clientX,e.clientY);if(i!==survol){survol=i;dessiner()}
+ const b=$('#bulle');if(i>=0){const t=T[i];b.textContent='';const s=document.createElement('div');s.textContent=t[11];const m=document.createElement('div');m.style.color='#9aa6c2';m.textContent=(t[3]||'')+' · '+D.domaines[t[8][0]].nom.split(',')[0]+' · '+ETATL[D.etats[t[6]]];b.append(s,m);b.style.display='block';b.style.left=Math.min(e.clientX+14,innerWidth-350)+'px';b.style.top=(e.clientY+14)+'px'}else b.style.display='none'});
+const fin=e=>{ptrs.delete(e.pointerId);if(ptrs.size===0){cv.classList.remove('drag');if(glisse&&!bouge&&e.type==='pointerup'){const i=proche(e.clientX,e.clientY);choisir(i)}glisse=null}};
+cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);cv.addEventListener('pointerleave',()=>{$('#bulle').style.display='none';if(survol>=0){survol=-1;dessiner()}});
+function zoomer(px,py,f){const [wx,wy]=monde(px,py);view.s=Math.min(view.s0*80,Math.max(view.s0*.4,view.s*f));view.x=wx-(px-innerWidth/2)/view.s;view.y=wy-(py-innerHeight/2)/view.s;dessiner()}
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomer(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))},{passive:false});
+cv.addEventListener('dblclick',e=>zoomer(e.clientX,e.clientY,2.2));
+addEventListener('keydown',e=>{if(e.key==='Escape'){choisir(-1);domSel=-1;calcDim();majDoms();dessiner()}});
+addEventListener('resize',taille);
+
+// fiche
+function choisir(i){sel=i;calcDim();dessiner();const f=$('#fiche');if(i<0){f.classList.remove('on');return}
+ const t=T[i],doms=t[8].map(d=>D.domaines[d].nom.split(',')[0]);const code=D.codes.find(c=>c.i===i);
+ const groupes={};for(const [j,r,sens] of adj[i]){const cle=r===4?'tension':sens>0?['abroge','modifie','applique','cite'][r]:['abrogé par','modifié par','appliqué par','cité par'][r];(groupes[cle]??=[]).push(j)}
+ const ordre=['abroge','abrogé par','modifie','modifié par','applique','appliqué par','tension','cite','cité par'];
+ const lib={'abroge':'Abroge','abrogé par':'Abrogé par','modifie':'Modifie','modifié par':'Modifié par','applique':"Texte d'application de",'appliqué par':"Textes d'application",'tension':'Tension avec','tension avec':'Tension avec','cite':'Cite','cité par':'Cité par'};
+ let h='<h3>'+esc(t[11])+'</h3><div class="meta">'+esc(t[3]||'date inconnue')+' · '+esc(D.natures[t[4]])+' · '+esc(EPOQL[t[5]])+' · '+esc(ETATL[D.etats[t[6]]])+(t[10]?' · note '+esc(t[10]):'')+'</div><div class="meta">Domaines : '+esc(doms.join(', '))+'</div>';
+ if(t[12])h+='<p class="meta" style="color:#ff9f8f">Abrogé par l\'art. L.800-1 du Code de procédure civile de 2018 ; le Journal officiel en ligne ne le signale pas.</p>';
+ if(code)h+='<p class="meta">Code : note '+esc(code.note??'—')+' '+esc(code.lettre??'')+', '+fmt(code.articles||0)+' articles, texte de référence : '+esc(code.source)+'.'+(code.consolidation?' '+esc(code.consolidation):'')+'</p>';
+ for(const g of ordre){const l=groupes[g];if(!l)continue;h+='<div class="rel"><b>'+esc(lib[g])+' ('+l.length+')</b>'+l.slice(0,12).map(j=>'<button data-i="'+j+'">'+esc(T[j][11].slice(0,120))+'</button>').join('')+(l.length>12?'<div class="meta">… et '+(l.length-12)+' autres</div>':'')+'</div>'}
+ const tz=D.tensions.filter(x=>x[0]===i||x[1]===i);for(const x of tz.slice(0,3))h+='<p class="meta">'+esc(x[3])+'</p>';
+ if(typeof t[0]==='number')h+='<p class="meta"><a href="https://www.journalofficiel.dj/?p='+t[0]+'" target="_blank" rel="noopener">Lire le texte au Journal officiel</a></p>';
+ $('#fc').innerHTML=h;f.classList.add('on');f.scrollTop=0}
+$('#fc').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const j=+b.dataset.i;choisir(j);allerA(j)}});
+$('#fermer').addEventListener('click',()=>choisir(-1));
+
+// panneau
+function chips(id,libs,coul,ens){const el=$(id);el.innerHTML=libs.map((l,i)=>'<button class="chip" aria-pressed="'+ens.has(i)+'" data-i="'+i+'"><i style="background:'+coul[i]+'"></i>'+esc(l)+'</button>').join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;ens.has(i)?ens.delete(i):ens.add(i);b.setAttribute('aria-pressed',ens.has(i));calcVis();dessiner()})}
+function legende(){const L={domaine:[],etat:D.etats.map((e,i)=>[ETATL[e],ETATC[i]]),nature:D.natures.map((n,i)=>[n,NATC[i]]),epoque:EPOQL.map((e,i)=>[e,EPOQC[i]]),portee:PORTL.map((p,i)=>[p,PORTC[i]]),note:['A','B','C','D','E'].map(n=>['note '+n,NOTEC[n]]).concat([['non noté',NOTEC['']]])}[mode];
+ $('#legende').innerHTML=L.map(([l,c])=>'<span class="chip" style="cursor:default"><i style="background:'+c+'"></i>'+esc(l)+'</span>').join('')+(mode==='note'?'<p class="note" style="margin:4px 0 0">Note de fragilité (A solide, E fragile) des lois, ordonnances et décrets réglementaires présumés en vigueur.</p>':'')}
+function majDoms(){const max=Math.max(...D.domaines.map(g=>g.n));$('#doms').innerHTML=D.domaines.map((g,k)=>({g,k})).sort((a,b)=>b.g.n-a.g.n).map(({g,k})=>'<div class="t" data-k="'+k+'" style="--w:'+(100*g.n/max)+'%;--c:'+domC[k]+(domSel===k?';outline:1px solid '+domC[k]:'')+'"><span>'+esc(g.nom)+'</span></div><div class="n">'+fmt(g.n)+'</div>').join('')}
+$('#doms').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(!d)return;const k=+d.dataset.k;choisir(-1);domSel=domSel===k?-1:k;calcDim();majDoms();if(domSel>=0){const g=D.domaines[k];cadrer(g.x-g.r*1.6,g.y-g.r*1.6,g.x+g.r*1.6,g.y+g.r*1.6,true)}else dessiner()});
+$('#paires').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d){domSel=+d.dataset.k;calcDim();majDoms();dessiner()}});
+$('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2){$('#res').innerHTML='';return}const mots=q.split(/\s+/),r=[];
+ for(let i=0;i<N&&r.length<25;i++){const s=T[i][11].toLowerCase();if(mots.every(m=>s.includes(m)))r.push(i)}
+ r.sort((a,b)=>T[b][9]-T[a][9]);$('#res').innerHTML=r.map(i=>'<button data-i="'+i+'">'+esc(T[i][11].slice(0,110))+' <small>'+esc(T[i][3]||'')+'</small></button>').join('')||'<p class="note">Aucun texte.</p>'});
+$('#res').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;choisir(i);allerA(i);fermerPanneauMobile()}});
+$('#codes').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;choisir(i);allerA(i);fermerPanneauMobile()}});
+$('#tens').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;choisir(i);allerA(i);fermerPanneauMobile()}});
+$('#annee').addEventListener('input',e=>{anneeMax=+e.target.value;$('#anlib').textContent='Textes publiés jusqu\'en '+anneeMax;calcVis();dessiner()});
+$('#jouer').addEventListener('click',()=>{if(jeu){cancelAnimationFrame(jeu);jeu=null;$('#jouer').textContent="Voir l'univers naître";return}$('#jouer').textContent='Arrêter';let a=1880,t0=performance.now();
+ const pas=t=>{a=Math.min(2026,1880+Math.floor((t-t0)/80));anneeMax=a;$('#annee').value=a;$('#anlib').textContent='Textes publiés jusqu\'en '+a;calcVis();rendu();if(a<2026)jeu=requestAnimationFrame(pas);else{jeu=null;$('#jouer').textContent="Voir l'univers naître"}};jeu=requestAnimationFrame(pas)});
+const ouv=$('#ouvrir');ouv.addEventListener('click',()=>{const on=$('#panneau').classList.toggle('on');ouv.setAttribute('aria-expanded',on);ouv.textContent=on?'Fermer':'Explorer'});
+function fermerPanneauMobile(){if(innerWidth<=820){$('#panneau').classList.remove('on');ouv.setAttribute('aria-expanded','false');ouv.textContent='Explorer'}}
+
+function demarrer(){
+ T=D.textes;N=T.length;X=new Float32Array(N);Y=new Float32Array(N);vis=new Uint8Array(N).fill(1);dim=new Uint8Array(N);
+ for(let i=0;i<N;i++){X[i]=T[i][1];Y[i]=T[i][2]}
+ domC=D.domaines.map((g,k)=>{const h=(k*360/D.domaines.length+200)%360;return hsl(h,.78,.63)});
+ adj=Array.from({length:N},()=>[]);for(const [a,b,r] of D.liens){adj[a].push([b,r,1]);adj[b].push([a,r,-1])}for(const [a,b] of D.tensions){adj[a].push([b,4,1]);adj[b].push([a,4,-1])}
+ construireGrille();
+ // chiffres
+ const c=D.textes.reduce((s,t)=>{s.e[t[6]]++;s.p[t[5]]++;return s},{e:[0,0,0,0,0],p:[0,0]}),cl=[0,0,0,0];for(const l of D.liens)cl[l[2]]++;
+ $('#chiffres').innerHTML=[[fmt(N),'textes'],[D.domaines.length,'domaines'],[fmt(D.liens.length),'liens'],[fmt(cl[0]),'abrogations'],[fmt(c.e[0]),'présumés en vigueur'],[Math.round(100*c.p[0]/N)+' %','d\'époque coloniale']].map(([b,s])=>'<div><b>'+b+'</b><span>'+s+'</span></div>').join('');
+ $('#modes').innerHTML=MODES.map(([k,l])=>'<button data-m="'+k+'" aria-pressed="'+(k===mode)+'">'+l+'</button>').join('');
+ $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;for(const x of $('#modes').children)x.setAttribute('aria-pressed',x===b);legende();dessiner()});
+ $('#liens').innerHTML=relNom.map((l,i)=>'<button class="chip" aria-pressed="'+montre[i]+'" data-i="'+i+'"><i style="background:'+relCoul[i]+'"></i>'+l+' '+(i<4?fmt(cl[i]):fmt(D.tensions.length))+'</button>').join('');
+ $('#liens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;montre[i]=!montre[i];b.setAttribute('aria-pressed',montre[i]);dessiner()});
+ chips('#f-epoque',EPOQL,EPOQC,filtres.epoque);
+ chips('#f-etat',D.etats.map(e=>ETATL[e]),ETATC,filtres.etat);
+ chips('#f-nature',D.natures,NATC,filtres.nature);
+ legende();majDoms();
+ // paires de domaines
+ const P=[];const nd=D.domaines.length;for(let a=0;a<nd;a++)for(let b=a+1;b<nd;b++){let s=0;for(let r=0;r<3;r++)s+=D.croises[r][a][b]+D.croises[r][b][a];if(s)P.push([a,b,s])}
+ P.sort((x,y)=>y[2]-x[2]);const pm=P[0]?.[2]||1;
+ $('#paires').innerHTML=P.slice(0,10).map(([a,b,s])=>'<div class="t" data-k="'+a+'" style="--w:'+(100*s/pm)+'%;--c:'+domC[a]+'"><span>'+esc(D.domaines[a].nom.split(',')[0])+' ↔ '+esc(D.domaines[b].nom.split(',')[0])+'</span></div><div class="n">'+fmt(s)+'</div>').join('');
+ $('#codes').innerHTML=D.codes.filter(c=>c.disponible).sort((a,b)=>b.articles-a.articles).map(c=>'<button data-i="'+c.i+'">'+esc(c.nom)+' <small>'+esc((c.note??'')+' '+(c.lettre??''))+' · '+fmt(c.articles)+' art. · '+esc(c.source)+'</small></button>').join('');
+ const vt=['contradiction','non consolidé','ancien non abrogé'];
+ $('#tens').innerHTML=D.tensions.filter(t=>t[2]<2).map(t=>'<button data-i="'+t[0]+'">'+esc(t[3].slice(0,150))+' <small>'+vt[t[2]]+'</small></button>').join('');
+ // cadrage
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const g of D.domaines){x0=Math.min(x0,g.x-g.r);x1=Math.max(x1,g.x+g.r);y0=Math.min(y0,g.y-g.r);y1=Math.max(y1,g.y+g.r)}
+ const top=Math.min(innerHeight*.45,$('#tete').getBoundingClientRect().bottom+10);view.s0=Math.min((innerWidth-(innerWidth>820?380:20))/(x1-x0),(innerHeight-top)/(y1-y0))*.95;
+ view.s=view.s0;view.x=(x0+x1)/2+(innerWidth>820?190/view.s:0);view.y=(y0+y1)/2-top/2/view.s;view.top=top;
+ $('#charge').remove();taille();
+}
+function hsl(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)}
+
+(async()=>{try{const r=await fetch('donnees.json');const lec=r.body.getReader();const parts=[];let n=0;
+ for(;;){const {done,value}=await lec.read();if(done)break;parts.push(value);n+=value.length;$('#charge').textContent='Chargement des textes du Journal officiel… '+(n/1e6).toFixed(1)+' Mo'}
+ const buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+ D=JSON.parse(new TextDecoder().decode(buf));demarrer()}catch(e){$('#charge').textContent='Les données n\'ont pas pu être chargées ('+e.message+').'}})();
+taille();
+}
+</script>
+</body>
+</html>
