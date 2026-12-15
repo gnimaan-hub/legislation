@@ -54,6 +54,32 @@ input[type=range]{width:100%;accent-color:var(--turq)}
 .barre .t::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--c);opacity:.28;border-radius:6px}
 .barre .t span{position:relative}
 .barre .n{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.onglets{position:sticky;top:-16px;margin:0 -16px 12px;padding:8px 8px 0;background:rgba(9,13,26,.97);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;border-bottom:1px solid var(--line);z-index:1}
+.onglets button{font:500 12.5px/1.2 Inter,sans-serif;color:var(--mute);background:none;border:0;border-bottom:2px solid transparent;padding:8px 2px 9px;cursor:pointer;text-align:center;min-height:44px}
+.onglets button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--turq)}
+.page[hidden]{display:none}
+.page p{margin:0 0 10px}
+.intro{font-size:14px;color:#d5dcec}
+.intro b{color:var(--ink)}
+.cats{display:flex;flex-direction:column;gap:4px}
+.cat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;border:1px solid transparent;border-radius:10px;padding:2px 4px}
+.cat.on{border-color:var(--line);background:rgba(255,255,255,.05)}
+.cat input{width:18px;height:18px;margin:9px 2px 0;accent-color:var(--turq)}
+.cat .voir{display:block;text-align:left;background:none;border:0;color:var(--ink);font:14px/1.35 Inter,sans-serif;padding:6px 2px;cursor:pointer;width:100%}
+.cat .voir i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.cat .n{float:right;color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums;margin-left:8px}
+.cat .ex{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.cat.sansfiltre{grid-template-columns:minmax(0,1fr)}
+.detail{margin-top:10px;padding:12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13px}
+.detail:empty{display:none}
+.detail h3{font:600 14px/1.3 Inter,sans-serif;margin:0 0 6px}
+.detail .mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:6px 0}
+.detail .mini span:nth-child(even){color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.detail button{display:block;text-align:left;background:none;border:0;color:var(--ink);font:13px/1.35 Inter,sans-serif;padding:3px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line)}
+.lien-btn{font:500 13px Inter,sans-serif;color:var(--turq);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;margin:0 0 10px}
+.type-t{border-left:3px solid var(--c);padding:2px 0 2px 10px;margin:12px 0}
+.type-t b{display:block;font-size:14px}
+.type-t span{color:var(--mute);font-size:13px}
 #fiche{position:fixed;left:max(16px,2vw);bottom:66px;width:min(460px,calc(100vw - 32px));max-height:50vh;overflow:auto;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:16px;z-index:4;display:none}
 #fiche.on{display:block}
 #fiche h3{font:500 17px/1.3 Inter,sans-serif;margin:0 30px 6px 0}
@@ -88,37 +114,72 @@ input[type=range]{width:100%;accent-color:var(--turq)}
 <div id="rose"><button id="recentrer">Vue d'ensemble</button><button id="tourner" aria-pressed="true">Rotation</button></div>
 <div id="charge">Chargement des textes du Journal officiel…</div>
 <aside id="panneau" aria-label="Exploration">
- <h2>Lire l'univers</h2>
- <p class="note" style="margin-top:0">Chaque étoile est un texte du Journal officiel, chaque galaxie un domaine du droit. Au cœur des galaxies, les textes anciens ; au bord, les récents. Les ponts entre galaxies sont les textes qui touchent plusieurs domaines. Les plus grosses étoiles sont les lois et les textes les plus souvent modifiés, appliqués ou cités ; les étiquettes blanches, les codes.</p>
- <p class="note">Glisser : tourner · clic droit ou deux doigts : se déplacer · molette ou pincer : avancer · clic sur une étoile ou une galaxie : y aller.</p>
- <h2>Chercher un texte</h2>
- <input id="q" type="search" placeholder="Numéro ou mots du titre : 133/AN/05, code pénal…" autocomplete="off">
+ <input id="q" type="search" placeholder="Chercher : 133/AN/05, code pénal…" autocomplete="off" aria-label="Chercher un texte par numéro ou par titre">
  <div id="res"></div>
- <h2>Couleur des étoiles</h2>
- <div class="seg" id="modes"></div>
- <div id="legende" class="seg" style="margin-top:8px"></div>
- <h2>Liens tracés</h2>
- <div class="seg" id="liens"></div>
- <p class="note">Les abrogations, modifications et textes d'application sont tirés des titres et du corps des textes (environ 80 % de justesse pour les abrogations, relue sur 30 cas).</p>
- <h2>Années</h2>
- <div class="annees"><span>1880</span><input id="annee" type="range" min="1880" max="2026" value="2026" aria-label="Textes publiés jusqu'à l'année"><span>2026</span></div>
- <div class="row" style="margin-top:8px"><button id="jouer">Voir l'univers naître</button><span class="note" id="anlib"></span></div>
- <h2>Époque</h2>
- <div class="seg" id="f-epoque"></div>
- <h2>État présumé</h2>
- <div class="seg" id="f-etat"></div>
- <h2>Nature</h2>
- <div class="seg" id="f-nature"></div>
- <h2>Galaxies (domaines)</h2>
- <div class="barre" id="doms"></div>
- <h2>Domaines les plus liés entre eux</h2>
- <div class="barre" id="paires"></div>
- <p class="note">Abrogations, modifications et textes d'application d'un domaine vers un autre (citations exclues).</p>
- <h2>Les codes</h2>
- <div class="lst" id="codes"></div>
- <h2>Tensions relevées</h2>
- <div class="lst" id="tens"></div>
- <p class="note">Contradictions, modifications jamais reportées dans un code, textes anciens jamais abrogés : verdicts de l'audit du 14-15 décembre 2026. Les actes individuels (nominations, agréments…) ne figurent pas dans l'univers.</p>
+ <div class="onglets" role="tablist" aria-label="Rubriques">
+  <button role="tab" id="t-lire" aria-controls="p-lire" aria-selected="true">Lire l'univers</button>
+  <button role="tab" id="t-couleurs" aria-controls="p-couleurs" aria-selected="false">Couleurs</button>
+  <button role="tab" id="t-etat" aria-controls="p-etat" aria-selected="false">État présumé</button>
+  <button role="tab" id="t-nature" aria-controls="p-nature" aria-selected="false">Nature</button>
+  <button role="tab" id="t-tensions" aria-controls="p-tensions" aria-selected="false">Tensions</button>
+ </div>
+
+ <section class="page" id="p-lire" role="tabpanel" aria-labelledby="t-lire">
+  <h2>Comment l'univers est construit</h2>
+  <p class="intro">Chaque <b>étoile</b> est un texte publié au Journal officiel de Djibouti : loi, décret, arrêté… Chaque <b>galaxie</b> regroupe les textes d'un même domaine du droit (justice, finances, santé…).</p>
+  <p class="intro">Dans une galaxie, les textes sont rangés <b>du plus ancien, au centre, au plus récent, au bord</b>, en spirale. Plus une étoile est grosse, plus le texte compte : les lois, et les textes souvent modifiés, appliqués ou cités.</p>
+  <p class="intro">Deux galaxies sont <b>proches</b> quand leurs textes se modifient, s'abrogent ou se citent souvent. Les étoiles qui flottent entre deux galaxies sont les textes qui touchent plusieurs domaines. Les étiquettes blanches sont les <b>codes</b>.</p>
+  <p class="note">Glisser : tourner · clic droit ou deux doigts : se déplacer · molette ou pincer : avancer · clic sur une étoile ou une étiquette : y aller · Échap : tout désélectionner.</p>
+  <h2>Années</h2>
+  <p class="note">Faites glisser pour ne garder que les textes publiés jusqu'à une année, ou regardez l'univers se remplir de 1880 à aujourd'hui.</p>
+  <div class="annees"><span>1880</span><input id="annee" type="range" min="1880" max="2026" value="2026" aria-label="Textes publiés jusqu'à l'année"><span>2026</span></div>
+  <div class="row" style="margin-top:8px"><button id="jouer">Voir l'univers naître</button><span class="note" id="anlib"></span></div>
+  <h2>Époques</h2>
+  <p class="note">Cochez pour afficher ou masquer ; cliquez sur une époque pour l'éclairer et voir son détail.</p>
+  <div class="cats" id="c-epoque"></div>
+  <div class="detail" id="d-epoque"></div>
+  <h2>Liens tracés</h2>
+  <div class="seg" id="liens"></div>
+  <p class="note">Rouge : un texte en abroge un autre. Ocre : il le modifie. Turquoise : il en est le texte d'application. Bleu pâle : il le cite. Rose : tension relevée par l'audit. Ces liens sont lus dans les titres et le corps des textes (environ 80 % de justesse pour les abrogations, vérifiée sur 30 cas).</p>
+  <p class="note">Ne figurent pas dans l'univers : les actes individuels (nominations, agréments…), ni les textes dont le titre nomme une personne.</p>
+ </section>
+
+ <section class="page" id="p-couleurs" role="tabpanel" aria-labelledby="t-couleurs" hidden>
+  <h2>Colorer les étoiles par</h2>
+  <div class="seg" id="modes"></div>
+  <p class="intro" id="m-intro" style="margin-top:12px"></p>
+  <div class="cats" id="c-mode"></div>
+  <div class="detail" id="d-mode"></div>
+  <div id="m-plus"></div>
+ </section>
+
+ <section class="page" id="p-etat" role="tabpanel" aria-labelledby="t-etat" hidden>
+  <h2>Ce texte s'applique-t-il encore ?</h2>
+  <p class="intro">Le Journal officiel publie les textes, mais ne tient pas à jour la liste de ceux qui ne s'appliquent plus. L'état de chaque texte est donc <b>déduit</b> des textes qui le suivent : si un texte plus récent dit « est abrogé », « est modifié » ou règle le même sujet, on le relève. D'où le mot <b>présumé</b> : c'est une estimation, pas une certitude juridique.</p>
+  <p class="note">Les étoiles sont colorées par état tant que cet onglet est ouvert. Cochez pour afficher ou masquer, cliquez pour éclairer et voir le détail.</p>
+  <div class="cats" id="c-etat"></div>
+  <div class="detail" id="d-etat"></div>
+  <p class="note" style="margin-top:12px">Le Code de procédure civile de 2018 abroge 20 textes dans son article L.800-1, sans que le Journal officiel en ligne le signale. Ils sont comptés ici comme abrogés.</p>
+ </section>
+
+ <section class="page" id="p-nature" role="tabpanel" aria-labelledby="t-nature" hidden>
+  <h2>Qui a pris le texte, et avec quelle force ?</h2>
+  <p class="intro">Les textes n'ont pas tous le même poids. En haut, la <b>loi</b>, votée par les représentants élus. En dessous, les <b>décrets</b> et <b>arrêtés</b> de l'exécutif, qui doivent respecter la loi et en préciser l'application. En cas de conflit, le texte le plus haut l'emporte.</p>
+  <p class="note">Les étoiles sont colorées par nature tant que cet onglet est ouvert. Cochez pour afficher ou masquer, cliquez pour éclairer et voir le détail.</p>
+  <div class="cats" id="c-nature"></div>
+  <div class="detail" id="d-nature"></div>
+ </section>
+
+ <section class="page" id="p-tensions" role="tabpanel" aria-labelledby="t-tensions" hidden>
+  <h2>Quand deux textes ne disent pas la même chose</h2>
+  <p class="intro">Imaginez deux panneaux au même carrefour : l'un indique « 15 jours », l'autre « 2 mois ». Lequel suivre ? C'est la situation de deux textes en <b>tension</b> : ils parlent du même sujet mais ne disent pas la même chose, et celui qui doit les appliquer, citoyen, avocat ou juge, ne sait plus quelle règle vaut.</p>
+  <p class="intro">Les juristes appellent cela une <b>contradiction</b> (ou antinomie). Pour en sortir, ils ont trois réflexes : le texte le plus haut l'emporte (la loi sur le décret) ; le plus récent l'emporte sur le plus ancien ; le texte spécial l'emporte sur le texte général. Ces réflexes aident le juge, mais seule une nouvelle loi ou un décret peut lever le doute pour tous.</p>
+  <p class="intro">L'audit a examiné 177 paires de textes suspectes. La plupart n'étaient pas de vraies contradictions (deux régimes distincts qui coexistent). Restent <b id="n-tens">53</b> tensions, de trois sortes :</p>
+  <div id="types-t"></div>
+  <h2>Les tensions, une par une</h2>
+  <p class="note">Cliquez sur une tension pour voler jusqu'aux textes en cause ; leur lien est tracé en rose.</p>
+  <div class="lst" id="tens"></div>
+ </section>
 </aside>
 <button id="ouvrir" aria-controls="panneau" aria-expanded="false">Explorer</button>
 <section id="fiche" aria-live="polite"><button id="fermer" aria-label="Fermer la fiche">×</button><div id="fc"></div></section>
@@ -131,7 +192,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n.toLocaleString('fr-FR');
 const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let D,T,N,P,vis,dim,adj,sel=-1,survol=-1,domSel=-1,mode='domaine',anneeMax=2026,jeu=null,domC=[];
+let focus=null,onglet='lire',D,T,N,P,vis,dim,adj,sel=-1,survol=-1,domSel=-1,mode='domaine',anneeMax=2026,jeu=null,domC=[];
 const relCoul=['#ff5c5c','#e7a95a','#2ad4c9','#8fa3d9','#ff3fa4'];
 const relNom=['abrogations','modifications','application','citations','tensions'];
 const relOp=[.42,.16,.3,.07,.85];
@@ -185,10 +246,10 @@ function construire(){
 function majCouleurs(){const c=new THREE.Color();for(let i=0;i<N;i++){c.set(couleur(i));aCol.array[i*3]=c.r;aCol.array[i*3+1]=c.g;aCol.array[i*3+2]=c.b}aCol.needsUpdate=true}
 function majAlpha(){for(let i=0;i<N;i++){const t=T[i];let a=vis[i]?((t[6]===3||t[6]===4)&&mode!=='etat'?.45:.9):0;if(a&&dim[i])a=.05;if(i===sel)a=1.6;aAlpha.array[i]=a}aAlpha.needsUpdate=true}
 function calcVis(){for(let i=0;i<N;i++){const t=T[i];vis[i]=(t[3]<=anneeMax||t[3]===0&&anneeMax>=2026)&&filtres.epoque.has(t[5])&&filtres.etat.has(t[6])&&filtres.nature.has(t[4])?1:0}}
-function calcDim(){dim.fill(0);if(sel>=0){dim.fill(1);dim[sel]=0;for(const [j] of adj[sel])dim[j]=0}else if(domSel>=0){for(let i=0;i<N;i++)if(!T[i][8].includes(domSel))dim[i]=1}}
+function calcDim(){dim.fill(0);if(sel>=0){dim.fill(1);dim[sel]=0;for(const [j] of adj[sel])dim[j]=0}else if(focus){for(let i=0;i<N;i++)dim[i]=focus.test(i)?0:1}else if(domSel>=0){for(let i=0;i<N;i++)if(!T[i][8].includes(domSel))dim[i]=1}}
 function majLiens(){
  for(let r=0;r<5;r++){const liste=r===4?D.tensions:D.liens,pos=[];
-  if(montre[r]&&sel<0)for(const l of liste){if(r<4&&l[2]!==r)continue;const a=l[0],b=l[1];if(!vis[a]||!vis[b])continue;if(domSel>=0&&dim[a]&&dim[b])continue;pos.push(P[a*3],P[a*3+1],P[a*3+2],P[b*3],P[b*3+1],P[b*3+2])}
+  if(montre[r]&&sel<0)for(const l of liste){if(r<4&&l[2]!==r)continue;const a=l[0],b=l[1];if(!vis[a]||!vis[b])continue;if((domSel>=0||focus)&&dim[a]&&dim[b])continue;pos.push(P[a*3],P[a*3+1],P[a*3+2],P[b*3],P[b*3+1],P[b*3+2])}
   lignes[r].geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));lignes[r].geometry=g}
  const pos=[],col=[],c=new THREE.Color();
  if(sel>=0)for(const [j,r] of adj[sel]){if(!vis[j])continue;c.set(relCoul[r]);pos.push(P[sel*3],P[sel*3+1],P[sel*3+2],P[j*3],P[j*3+1],P[j*3+2]);col.push(c.r,c.g,c.b,c.r,c.g,c.b)}
@@ -236,7 +297,7 @@ function voler(cible,posCam){arreterRotation();if(reduit){ctl.target.copy(cible)
 function allerA(i,dist=420){const c=new THREE.Vector3(P[i*3],P[i*3+1],P[i*3+2]),dir=cam.position.clone().sub(ctl.target).normalize();voler(c,c.clone().add(dir.multiplyScalar(dist)))}
 function choisirDom(k){choisir(-1);domSel=domSel===k?-1:k;toutMaj();majDoms();if(domSel>=0){const g=D.domaines[k],c=new THREE.Vector3(g.x,g.y,g.z),dir=cam.position.clone().sub(ctl.target).normalize();voler(c,c.clone().add(dir.multiplyScalar(g.r*3.4)))}fermerPanneauMobile()}
 let R0=3000;const vueDep=()=>new THREE.Vector3(.3,-.45,1.55).multiplyScalar(R0*Math.max(1,.8*innerHeight/Math.max(1,innerWidth)));const C0=new THREE.Vector3();
-function vueEnsemble(){domSel=-1;choisir(-1);toutMaj();majDoms();voler(C0,C0.clone().add(vueDep()))}
+function vueEnsemble(){domSel=-1;focus=null;majOnglet();choisir(-1);toutMaj();majDoms();voler(C0,C0.clone().add(vueDep()))}
 
 // ── interactions ──
 let bas=null;
@@ -246,7 +307,7 @@ let attenteSurvol=false,dernier=null;
 rendu.domElement.addEventListener('pointermove',e=>{dernier=e;if(attenteSurvol||!T||e.buttons)return;attenteSurvol=true;requestAnimationFrame(()=>{attenteSurvol=false;const ev=dernier;const i=proche(ev.clientX,ev.clientY);survol=i;const b=$('#bulle');
  if(i>=0){const t=T[i];b.textContent='';const s=document.createElement('div');s.textContent=t[11];const m=document.createElement('div');m.style.color='#9aa6c2';m.textContent=(t[3]||'')+' · '+D.domaines[t[8][0]].nom.split(',')[0]+' · '+ETATL[D.etats[t[6]]];b.append(s,m);b.style.display='block';b.style.left=Math.min(ev.clientX+14,innerWidth-350)+'px';b.style.top=(ev.clientY+14)+'px'}else b.style.display='none'})});
 rendu.domElement.addEventListener('pointerleave',()=>{$('#bulle').style.display='none';survol=-1});
-addEventListener('keydown',e=>{if(e.key==='Escape'){choisir(-1);domSel=-1;toutMaj();majDoms()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){choisir(-1);domSel=-1;focus=null;majOnglet();toutMaj();majDoms()}});
 $('#recentrer').addEventListener('click',vueEnsemble);
 $('#tourner').addEventListener('click',e=>{ctl.autoRotate=!ctl.autoRotate;e.currentTarget.setAttribute('aria-pressed',ctl.autoRotate)});
 
@@ -267,20 +328,109 @@ $('#fc').addEventListener('click',e=>{const b=e.target.closest('button[data-i]')
 $('#fermer').addEventListener('click',()=>choisir(-1));
 
 // ── panneau ──
-function chips(id,libs,coul,ens){const el=$(id);el.innerHTML=libs.map((l,i)=>'<button class="chip" aria-pressed="'+ens.has(i)+'" data-i="'+i+'"><i style="background:'+coul[i]+'"></i>'+esc(l)+'</button>').join('');
- el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;ens.has(i)?ens.delete(i):ens.add(i);b.setAttribute('aria-pressed',ens.has(i));calcVis();toutMaj()})}
-function legende(){const L={domaine:[],etat:D.etats.map((e,i)=>[ETATL[e],ETATC[i]]),nature:D.natures.map((n,i)=>[n,NATC[i]]),epoque:EPOQL.map((e,i)=>[e,EPOQC[i]]),portee:PORTL.map((p,i)=>[p,PORTC[i]]),note:['A','B','C','D','E'].map(n=>['note '+n,NOTEC[n]]).concat([['non noté',NOTEC['']]])}[mode];
- $('#legende').innerHTML=L.map(([l,c])=>'<span class="chip" style="cursor:default"><i style="background:'+c+'"></i>'+esc(l)+'</span>').join('')+(mode==='note'?'<p class="note" style="margin:4px 0 0">Note de fragilité (A solide, E fragile) des lois, ordonnances et décrets réglementaires présumés en vigueur.</p>':'')}
-function majDoms(){const max=Math.max(...D.domaines.map(g=>g.n));$('#doms').innerHTML=D.domaines.map((g,k)=>({g,k})).sort((a,b)=>b.g.n-a.g.n).map(({g,k})=>'<div class="t" data-k="'+k+'" style="--w:'+(100*g.n/max)+'%;--c:'+domC[k]+(domSel===k?';outline:1px solid '+domC[k]:'')+'"><span>'+esc(g.nom)+'</span></div><div class="n">'+fmt(g.n)+'</div>').join('')}
-$('#doms').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d)choisirDom(+d.dataset.k)});
-$('#paires').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d)choisirDom(+d.dataset.k)});
+const EXPL={
+ etat:["Aucune abrogation, modification ni remplacement repéré. « Présumé » : rien ne dit qu'il a cessé de s'appliquer, mais le Journal officiel en ligne ne le signale pas toujours.",
+  "Un texte plus récent en a changé une partie. Il s'applique toujours, dans sa version modifiée : il faut lire les deux ensemble.",
+  "Un texte plus récent règle le même sujet, ou une nouvelle version du même code est parue, sans abrogation écrite repérée : il est probablement remplacé.",
+  "Un texte postérieur dit expressément qu'il est abrogé : il ne s'applique plus.",
+  "Texte budgétaire (loi de finances, ouverture de crédits…) antérieur à 2025 : il ne valait que pour son année."],
+ nature:["Loi qui complète la Constitution sur l'organisation des pouvoirs publics, adoptée selon une procédure renforcée.",
+  "Votée par l'Assemblée nationale (avant 1977 : loi française rendue applicable au Territoire). Elle pose les règles les plus importantes.",
+  "Prise par l'exécutif dans le domaine de la loi, sur autorisation du Parlement ; elle a force de loi une fois ratifiée.",
+  "Pris par le Président de la République (avant 1977 : par l'État français ou le gouverneur). Il applique une loi ou règle une matière qui ne relève pas de la loi.",
+  "Décision d'une assemblée : surtout l'assemblée du Territoire avant 1977, puis des conseils (régionaux, d'administration…).",
+  "Pris par un ministre, le gouverneur ou une autre autorité administrative, pour régler les détails. C'est la nature la plus fréquente.",
+  "Acte ponctuel d'une autorité (ministre, directeur, Conseil constitutionnel…), souvent sur un cas précis.",
+  "Instruction de l'administration à ses propres services : elle explique les textes sans, en principe, créer de règle.",
+  "Corrige une erreur dans un texte déjà publié au Journal officiel.",
+  "Textes que leur titre ne permet pas de classer : avis, communiqués, conventions…"],
+ epoque:["Publiés avant l'indépendance du 27 juin 1977 : Côte française des Somalis, puis Territoire français des Afars et des Issas. Beaucoup n'ont jamais été abrogés expressément.",
+  "Publiés depuis l'indépendance par les institutions de la République de Djibouti."],
+ portee:["Textes qui posent des règles générales : la colonne vertébrale du droit.",
+  "Lois de finances, ouvertures et virements de crédits : ils valent pour une année budgétaire.",
+  "Textes qui ratifient ou publient un accord international : traité, convention, accord de prêt."],
+ note:{A:"La plus solide : publié en entier, à jour, appliqué.",B:"Solide, avec un ou deux points d'attention.",C:"Fragile : plusieurs défauts cumulés.",D:"Très fragile.",E:"Le plus fragile : défauts nombreux, souvent une contradiction.",'':"Non noté : seuls les lois, ordonnances, délibérations et décrets réglementaires présumés en vigueur reçoivent une note."}
+};
+const INTRO={
+ domaine:"Chaque couleur est une galaxie, c'est-à-dire un domaine du droit. Cliquez sur un domaine pour y voler et voir ses textes les plus importants.",
+ etat:"L'état indique si le texte s'applique encore, d'après les textes publiés après lui. Le détail est dans l'onglet « État présumé ».",
+ nature:"La nature indique qui a pris le texte et quel est son poids : loi, décret, arrêté… Le détail est dans l'onglet « Nature ».",
+ epoque:"Avant ou après l'indépendance de 1977. Les trois quarts des textes de l'univers datent de l'époque coloniale.",
+ portee:"Le type distingue les textes qui posent des règles durables, ceux qui ne valent que pour un budget annuel, et ceux qui font entrer un accord international dans le droit djiboutien.",
+ note:"Une note de fragilité, de A (solide) à E (fragile), calculée par l'audit. Elle baisse quand le texte n'est pas publié en entier, renvoie à un décret jamais pris, a été modifié sans version à jour, date de l'époque coloniale, cite une institution disparue ou figure dans une contradiction. C'est un signal d'alerte, pas un jugement de validité."
+};
+const NOTES=['A','B','C','D','E',''];
+function categories(m){
+ switch(m){
+  case'etat':return D.etats.map((e,k)=>({lib:ETATL[e],c:ETATC[k],ex:EXPL.etat[k],test:i=>T[i][6]===k,ens:filtres.etat,k}));
+  case'nature':return D.natures.map((n,k)=>({lib:n,c:NATC[k],ex:EXPL.nature[k],test:i=>T[i][4]===k,ens:filtres.nature,k}));
+  case'epoque':return EPOQL.map((n,k)=>({lib:n,c:EPOQC[k],ex:EXPL.epoque[k],test:i=>T[i][5]===k,ens:filtres.epoque,k}));
+  case'portee':return PORTL.map((n,k)=>({lib:n,c:PORTC[k],ex:EXPL.portee[k],test:i=>T[i][7]===k,k}));
+  case'note':return NOTES.map((n,k)=>({lib:n?'note '+n:'non noté',c:NOTEC[n],ex:EXPL.note[n],test:i=>T[i][10]===n,k}));
+  default:return D.domaines.map((g,k)=>({lib:g.nom,c:domC[k],test:i=>T[i][8][0]===k,k,dom:true}));
+ }
+}
+function compter(test){let n=0;for(let i=0;i<N;i++)if(vis[i]&&test(i))n++;return n}
+function rendreCats(id,m,cle){
+ const cs=categories(m),tot=Math.max(1,vis.reduce((a,b)=>a+b,0)),el=$(id);
+ const lignes=cs.map(c=>({c,n:compter(c.test)}));
+ if(m==='domaine')lignes.sort((a,b)=>b.n-a.n);
+ el.innerHTML=lignes.map(({c,n})=>{const on=focus&&focus.cle===cle+':'+c.k;
+  return '<div class="cat'+(c.ens?'':' sansfiltre')+(on?' on':'')+'">'+(c.ens?'<input type="checkbox" data-k="'+c.k+'" '+(c.ens.has(c.k)?'checked':'')+' aria-label="Afficher : '+esc(c.lib)+'">':'')+
+  '<button class="voir" data-k="'+c.k+'" aria-pressed="'+!!on+'"><span class="n">'+fmt(n)+' · '+(100*n/tot).toFixed(n&&n/tot<.01?1:0).replace('.',',')+' %</span><i style="background:'+c.c+'"></i>'+esc(c.lib)+(c.ex?'<span class="ex">'+esc(c.ex)+'</span>':'')+'</button></div>'}).join('');
+ el.onchange=e=>{const k=+e.target.dataset.k,c=cs.find(x=>x.k===k);e.target.checked?c.ens.add(k):c.ens.delete(k);calcVis();toutMaj();majOnglet()};
+ el.onclick=e=>{const b=e.target.closest('button.voir');if(!b)return;const c=cs.find(x=>x.k===+b.dataset.k);
+  if(c.dom){focus=null;choisirDom(c.k);majOnglet();return}
+  const k=cle+':'+c.k;choisir(-1);domSel=-1;focus=focus&&focus.cle===k?null:{cle:k,test:c.test,lib:c.lib};toutMaj();majOnglet()};
+}
+function detail(id,cle){
+ const el=$(id);
+ if(cle==='domaine'&&domSel>=0){const k=domSel;focusDetail(el,i=>T[i][8][0]===k,D.domaines[k].nom);return}
+ if(!focus||!focus.cle.startsWith(cle+':')){el.innerHTML='';return}
+ focusDetail(el,focus.test,focus.lib);
+}
+function focusDetail(el,test,lib){
+ let n=0,a0=9999,a1=0;const ep=[0,0],et=[0,0,0,0,0],dm=new Map(),top=[];
+ for(let i=0;i<N;i++){if(!vis[i]||!test(i))continue;const t=T[i];n++;ep[t[5]]++;et[t[6]]++;if(t[3]){a0=Math.min(a0,t[3]);a1=Math.max(a1,t[3])}dm.set(t[8][0],(dm.get(t[8][0])||0)+1);top.push(i)}
+ if(!n){el.innerHTML='<h3>'+esc(lib)+'</h3><p class="note">Aucun texte affiché avec les filtres actuels.</p>';return}
+ top.sort((a,b)=>T[b][9]-T[a][9]);
+ const pc=x=>Math.round(100*x/n)+' %';
+ const doms=[...dm].sort((a,b)=>b[1]-a[1]).slice(0,5);
+ let h='<h3>'+esc(lib)+' : '+fmt(n)+' textes</h3><div class="note">Publiés de '+(a1?a0+' à '+a1:'date inconnue')+'.</div>';
+ h+='<div class="mini"><span>époque coloniale</span><span>'+pc(ep[0])+'</span><span>époque djiboutienne</span><span>'+pc(ep[1])+'</span>'+
+  D.etats.map((e,k)=>et[k]?'<span>'+esc(ETATL[e])+'</span><span>'+fmt(et[k])+'</span>':'').join('')+'</div>';
+ if(dm.size>1)h+='<div class="note">Domaines principaux : '+doms.map(([k,v])=>esc(D.domaines[k].nom.split(',')[0])+' ('+fmt(v)+')').join(', ')+'.</div>';
+ h+='<div class="note" style="margin-top:8px">Les plus importants :</div>'+top.slice(0,6).map(i=>'<button data-i="'+i+'">'+esc(T[i][11].slice(0,110))+'</button>').join('');
+ el.innerHTML=h;
+}
+for(const id of ['#d-epoque','#d-mode','#d-etat','#d-nature'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;choisir(i);allerA(i);fermerPanneauMobile()}});
+function majOnglet(){if(!T)return;
+ if(onglet==='lire'){rendreCats('#c-epoque','epoque','epoque');detail('#d-epoque','epoque')}
+ else if(onglet==='couleurs'){$('#m-intro').textContent=INTRO[mode];rendreCats('#c-mode',mode,mode);detail('#d-mode',mode);majPlus()}
+ else if(onglet==='etat'){rendreCats('#c-etat','etat','etat');detail('#d-etat','etat')}
+ else if(onglet==='nature'){rendreCats('#c-nature','nature','nature');detail('#d-nature','nature')}
+}
+function majDoms(){if(onglet==='couleurs'&&mode==='domaine')majOnglet()}
+let pairesH='',codesH='';
+function majPlus(){$('#m-plus').innerHTML=mode==='domaine'?'<h2>Domaines les plus liés entre eux</h2><div class="barre" id="paires">'+pairesH+'</div><p class="note">Abrogations, modifications et textes d\'application d\'un domaine vers un autre (citations exclues).</p>':
+ mode==='note'?'<h2>Les codes et leur note</h2><p class="note">Le code est noté sur 100 : actualité, cohérence interne, décrets d\'application trouvés, conflits avec d\'autres textes (25 points chacun). PC : copie locale ; JO : texte du Journal officiel.</p><div class="lst" id="codes">'+codesH+'</div>':''}
+$('#m-plus').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d){choisirDom(+d.dataset.k);return}const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;choisir(i);allerA(i);fermerPanneauMobile()}});
+function changerMode(m){mode=m;for(const x of $('#modes').children)x.setAttribute('aria-pressed',x.dataset.m===m);majCouleurs();majAlpha()}
+function ouvrirOnglet(o){onglet=o;for(const b of document.querySelectorAll('.onglets button')){const on=b.id==='t-'+o;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on}
+ if(o==='etat'||o==='nature')changerMode(o);
+ if(focus&&!focus.cle.startsWith((o==='couleurs'?mode:o==='lire'?'epoque':o)+':')){focus=null;toutMaj()}
+ majOnglet();$('#panneau').scrollTop=0}
+$('.onglets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ouvrirOnglet(b.id.slice(2))});
+$('.onglets').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...document.querySelectorAll('.onglets button')],i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true'),j=(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length;ouvrirOnglet(bs[j].id.slice(2));bs[j].focus()});
 $('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2){$('#res').innerHTML='';return}const mots=q.split(/\s+/),r=[];
  for(let i=0;i<N&&r.length<25;i++){const s=T[i][11].toLowerCase();if(mots.every(m=>s.includes(m)))r.push(i)}
- r.sort((a,b)=>T[b][9]-T[a][9]);$('#res').innerHTML=r.map(i=>'<button data-i="'+i+'">'+esc(T[i][11].slice(0,110))+' <small>'+esc(T[i][3]||'')+'</small></button>').join('')||'<p class="note">Aucun texte.</p>'});
-for(const id of ['#res','#codes','#tens'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;choisir(i);allerA(i);fermerPanneauMobile()}});
-$('#annee').addEventListener('input',e=>{anneeMax=+e.target.value;$('#anlib').textContent='Textes publiés jusqu\'en '+anneeMax;calcVis();toutMaj()});
+ r.sort((a,b)=>T[b][9]-T[a][9]);$('#res').innerHTML=r.slice(0,8).map(i=>'<button data-i="'+i+'">'+esc(T[i][11].slice(0,110))+' <small>'+esc(T[i][3]||'')+'</small></button>').join('')||'<p class="note">Aucun texte.</p>'});
+$('#res').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;choisir(i);allerA(i);fermerPanneauMobile()}});
+$('#tens').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;choisir(i);allerA(i,900);fermerPanneauMobile()}});
+let majDiff=null;const majPlusTard=()=>{clearTimeout(majDiff);majDiff=setTimeout(majOnglet,150)};
+$('#annee').addEventListener('input',e=>{anneeMax=+e.target.value;$('#anlib').textContent='Textes publiés jusqu\'en '+anneeMax;calcVis();toutMaj();majPlusTard()});
 $('#jouer').addEventListener('click',()=>{if(jeu){clearInterval(jeu);jeu=null;$('#jouer').textContent="Voir l'univers naître";return}$('#jouer').textContent='Arrêter';let a=1880;
- jeu=setInterval(()=>{a+=1;anneeMax=a;$('#annee').value=a;$('#anlib').textContent='Textes publiés jusqu\'en '+a;calcVis();toutMaj();if(a>=2026){clearInterval(jeu);jeu=null;$('#jouer').textContent="Voir l'univers naître"}},90)});
+ jeu=setInterval(()=>{a+=1;anneeMax=a;$('#annee').value=a;$('#anlib').textContent='Textes publiés jusqu\'en '+a;calcVis();toutMaj();majPlusTard();if(a>=2026){clearInterval(jeu);jeu=null;$('#jouer').textContent="Voir l'univers naître"}},90)});
 const ouv=$('#ouvrir');ouv.addEventListener('click',()=>{const on=$('#panneau').classList.toggle('on');ouv.setAttribute('aria-expanded',on);ouv.textContent=on?'Fermer':'Explorer'});
 function fermerPanneauMobile(){if(innerWidth<=820){$('#panneau').classList.remove('on');ouv.setAttribute('aria-expanded','false');ouv.textContent='Explorer'}}
 
@@ -299,17 +449,20 @@ function demarrer(){
  const c=D.textes.reduce((s,t)=>{s.e[t[6]]++;s.p[t[5]]++;return s},{e:[0,0,0,0,0],p:[0,0]}),cl=[0,0,0,0];for(const l of D.liens)cl[l[2]]++;
  $('#chiffres').innerHTML=[[fmt(N),'textes'],[D.domaines.length,'domaines'],[fmt(D.liens.length),'liens'],[fmt(cl[0]),'abrogations'],[fmt(c.e[0]),'présumés en vigueur'],[Math.round(100*c.p[0]/N)+' %','d\'époque coloniale']].map(([b,s])=>'<div><b>'+b+'</b><span>'+s+'</span></div>').join('');
  $('#modes').innerHTML=MODES.map(([k,l])=>'<button data-m="'+k+'" aria-pressed="'+(k===mode)+'">'+l+'</button>').join('');
- $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;for(const x of $('#modes').children)x.setAttribute('aria-pressed',x===b);legende();majCouleurs();majAlpha()});
+ $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;focus=null;toutMaj();changerMode(b.dataset.m);majOnglet()});
  $('#liens').innerHTML=relNom.map((l,i)=>'<button class="chip" aria-pressed="'+montre[i]+'" data-i="'+i+'"><i style="background:'+relCoul[i]+'"></i>'+l+' '+(i<4?fmt(cl[i]):fmt(D.tensions.length))+'</button>').join('');
  $('#liens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;montre[i]=!montre[i];b.setAttribute('aria-pressed',montre[i]);majLiens()});
- chips('#f-epoque',EPOQL,EPOQC,filtres.epoque);chips('#f-etat',D.etats.map(e=>ETATL[e]),ETATC,filtres.etat);chips('#f-nature',D.natures,NATC,filtres.nature);
- legende();majDoms();
  const Pr=[],nd=D.domaines.length;for(let a=0;a<nd;a++)for(let b=a+1;b<nd;b++){let s=0;for(let r=0;r<3;r++)s+=D.croises[r][a][b]+D.croises[r][b][a];if(s)Pr.push([a,b,s])}
  Pr.sort((x,y)=>y[2]-x[2]);const pm=Pr[0]?.[2]||1;
- $('#paires').innerHTML=Pr.slice(0,10).map(([a,b,s])=>'<div class="t" data-k="'+a+'" style="--w:'+(100*s/pm)+'%;--c:'+domC[a]+'"><span>'+esc(D.domaines[a].nom.split(',')[0])+' ↔ '+esc(D.domaines[b].nom.split(',')[0])+'</span></div><div class="n">'+fmt(s)+'</div>').join('');
- $('#codes').innerHTML=D.codes.filter(c=>c.disponible).sort((a,b)=>b.articles-a.articles).map(c=>'<button data-i="'+c.i+'">'+esc(c.nom)+' <small>'+esc((c.note??'')+' '+(c.lettre??''))+' · '+fmt(c.articles)+' art. · '+esc(c.source)+'</small></button>').join('');
- const vt=['contradiction','non consolidé','ancien non abrogé'];
- $('#tens').innerHTML=D.tensions.filter(t=>t[2]<2).map(t=>'<button data-i="'+t[0]+'">'+esc(t[3].slice(0,150))+' <small>'+vt[t[2]]+'</small></button>').join('');
+ pairesH=Pr.slice(0,10).map(([a,b,s])=>'<div class="t" data-k="'+a+'" style="--w:'+(100*s/pm)+'%;--c:'+domC[a]+'"><span>'+esc(D.domaines[a].nom.split(',')[0])+' ↔ '+esc(D.domaines[b].nom.split(',')[0])+'</span></div><div class="n">'+fmt(s)+'</div>').join('');
+ codesH=D.codes.filter(c=>c.disponible).sort((a,b)=>(b.note??0)-(a.note??0)).map(c=>'<button data-i="'+c.i+'">'+esc(c.nom)+' <small>'+esc((c.note??'')+'/100 '+(c.lettre??''))+' · '+fmt(c.articles)+' art. · '+esc(c.source)+'</small></button>').join('');
+ const TT=[["Contradiction","#ff5c5c","Deux textes en vigueur règlent la même situation et donnent des réponses incompatibles. Exemple : le délai d'appel contre l'exequatur d'une sentence arbitrale est de 15 jours dans le Code de procédure civile, de 2 mois dans le Code de commerce."],
+  ["Modification non reportée","#e7a95a","Une loi a changé un code, mais la version du code qui circule ne contient pas ce changement : qui lit le code seul est induit en erreur. Exemple : l'article 333 du Code pénal, complété en 2009."],
+  ["Texte ancien jamais abrogé","#b48cff","Un vieux texte, souvent colonial, règle encore le même sujet qu'un texte récent, sans avoir été abrogé expressément. En principe le récent l'emporte, mais l'ancien reste au Journal officiel. Exemple : une loi française de 1972 sur le statut des militaires."]];
+ const nt=[0,0,0];for(const t of D.tensions)nt[t[2]]++;$('#n-tens').textContent=D.tensions.length;
+ $('#types-t').innerHTML=TT.map(([l,c,x],k)=>'<div class="type-t" style="--c:'+c+'"><b>'+l+' ('+nt[k]+')</b><span>'+esc(x)+'</span></div>').join('');
+ $('#tens').innerHTML=[0,1,2].map(k=>'<h2 style="color:'+TT[k][1]+'">'+TT[k][0]+'</h2>'+D.tensions.filter(t=>t[2]===k).map(t=>'<button data-i="'+t[0]+'">'+esc(t[3].slice(0,190))+(t[3].length>190?'…':'')+'</button>').join('')).join('');
+ ouvrirOnglet('lire');
  cam.position.copy(C0).add(vueDep());ctl.target.copy(C0);ctl.update();
  $('#charge').remove();requestAnimationFrame(boucle);
 }
