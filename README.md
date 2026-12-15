@@ -1,6 +1,6 @@
 # legislation
 
-L'univers de la législation djiboutienne : une carte interactive de tous les textes réglementaires
+L'univers de la législation djiboutienne, en 3D : un univers interactif de tous les textes réglementaires
 du Journal officiel de Djibouti (journalofficiel.dj).
 
 - Chaque étoile est un texte (32 691), chaque galaxie un domaine du droit (19).
@@ -19,7 +19,7 @@ pas une consolidation officielle.
 
 ## Fichiers
 
-- `index.html` : la page (aucune dépendance, une police Google Fonts).
+- `index.html` : la page (three.js r128 chargé depuis un CDN, une police Google Fonts). On tourne, on se déplace, on zoome et on vole d'une galaxie à l'autre.
 - `donnees.json` : les textes, leur position, leurs liens (audit du 14-15 décembre 2026).
 
 Site statique : à ouvrir via un serveur (`python -m http.server`), pas en `file://`,
