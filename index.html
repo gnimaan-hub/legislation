@@ -56,8 +56,8 @@ input[type=range]{width:100%;accent-color:var(--turq)}
 .barre .t::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--c);opacity:.28;border-radius:6px}
 .barre .t span{position:relative}
 .barre .n{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
-.onglets{position:sticky;top:-16px;margin:0 -16px 12px;padding:8px 8px 0;background:rgba(9,13,26,.97);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;border-bottom:1px solid var(--line);z-index:1}
-.onglets button{font:500 12.5px/1.2 Inter,sans-serif;color:var(--mute);background:none;border:0;border-bottom:2px solid transparent;padding:8px 2px 9px;cursor:pointer;text-align:center;min-height:44px}
+.onglets{position:sticky;top:-16px;margin:0 -16px 12px;padding:8px 6px 0;background:rgba(9,13,26,.97);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;border-bottom:1px solid var(--line);z-index:1}
+.onglets button{font:500 12px/1.2 Inter,sans-serif;color:var(--mute);background:none;border:0;border-bottom:2px solid transparent;padding:8px 2px 9px;cursor:pointer;text-align:center;min-height:44px}
 .onglets button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--turq)}
 .page[hidden]{display:none}
 .page p{margin:0 0 10px}
@@ -111,6 +111,30 @@ body.pres aside,body.pres #ouvrir,body.pres #rose,body.pres #fiche,body.pres #bu
 #charge{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);z-index:6;background:var(--bg)}
 #ouvrir{display:none;position:fixed;right:12px;bottom:12px;z-index:4;font:500 15px Inter,sans-serif;background:var(--ink);color:#05070f;border:0;border-radius:999px;padding:12px 18px;min-height:44px}
 .note{font-size:12.5px;color:var(--mute);margin-top:6px}
+.tetep{display:flex;gap:6px;align-items:center}.tetep input{flex:1}
+#replier{flex:none;width:42px;height:42px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:10px;cursor:pointer;font:500 18px/1 Inter,sans-serif}
+#deplier{display:none;position:fixed;right:12px;top:12px;z-index:4;font:500 14px Inter,sans-serif;color:var(--ink);background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:42px;cursor:pointer}
+body.replie aside{display:none}body.replie #deplier{display:block}
+#t-verifier[aria-selected=true]{border-bottom-color:#ffd166}
+#p-verifier textarea,#p-verifier select,#p-verifier input{width:100%;font:14px/1.45 Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+#p-verifier textarea{min-height:150px;resize:vertical}
+.v-ligne{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px;margin:6px 0 10px}
+#v-go{font:500 14px Inter,sans-serif;background:#ffd166;color:#2a1d00;border:0;border-radius:10px;padding:10px 16px;min-height:40px;cursor:pointer}
+#v-go:disabled{opacity:.5;cursor:wait}
+.v-ex a{color:var(--turq);cursor:pointer;text-decoration:underline dotted}
+.v-barre{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}.v-barre i{display:block;height:100%;background:#ffd166;transition:width .3s}
+.v-tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}
+.v-tuiles div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.v-tuiles b{display:block;font:500 22px/1.1 "Inter Tight",Inter,sans-serif}.v-tuiles span{font-size:12px;color:var(--mute)}
+.v-carte{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:9px 10px;margin:8px 0;background:rgba(255,255,255,.03)}
+.v-carte .v-t{display:block;text-align:left;width:100%;background:none;border:0;color:var(--ink);font:500 13.5px/1.35 Inter,sans-serif;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line)}
+.v-carte .v-p{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.v-carte .v-p span{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--c2,var(--mute))}
+.v-carte p{font-size:13px;margin:4px 0 0;color:#d5dcec}
+.v-dispo{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px}
+.v-loin{font-size:12.5px;color:var(--mute);padding:4px 0;border-bottom:1px solid var(--line)}
+.v-loin button{background:none;border:0;color:var(--ink);font:12.5px Inter,sans-serif;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--line)}
+.proj{position:absolute;left:0;top:0;white-space:nowrap;font:600 12.5px Inter,sans-serif;color:#2a1d00;background:#ffd166;border-radius:6px;padding:3px 8px;pointer-events:none;display:none;z-index:25000;box-shadow:0 0 18px rgba(255,209,102,.6)}
 @media(max-width:820px){
  #tete{max-width:calc(100vw - 32px)}
  h1{font-size:21px;margin-bottom:4px}
@@ -120,6 +144,8 @@ body.pres aside,body.pres #ouvrir,body.pres #rose,body.pres #fiche,body.pres #bu
  #ouvrir{display:block}
  .gal{font-size:13px;padding:5px 9px}.gal small{display:none}
  #rose{bottom:12px;right:120px}
+ #replier,#deplier{display:none!important}
+ .v-ligne{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
 </style>
@@ -134,7 +160,7 @@ body.pres aside,body.pres #ouvrir,body.pres #rose,body.pres #fiche,body.pres #bu
 <div id="rose"><button id="lancer">Visite guidée</button><button id="recentrer">Vue d'ensemble</button><button id="tourner" aria-pressed="true">Rotation</button></div>
 <div id="charge">Chargement des textes du Journal officiel…</div>
 <aside id="panneau" aria-label="Exploration">
- <input id="q" type="search" placeholder="Chercher : 133/AN/05, code pénal…" autocomplete="off" aria-label="Chercher un texte par numéro ou par titre">
+ <div class="tetep"><input id="q" type="search" placeholder="Chercher : 133/AN/05, code pénal…" autocomplete="off" aria-label="Chercher un texte par numéro ou par titre"><button id="replier" aria-controls="panneau" aria-expanded="true" title="Réduire le panneau" aria-label="Réduire le panneau">»</button></div>
  <div id="res"></div>
  <div class="onglets" role="tablist" aria-label="Rubriques">
   <button role="tab" id="t-lire" aria-controls="p-lire" aria-selected="true">Lire l'univers</button>
@@ -142,6 +168,7 @@ body.pres aside,body.pres #ouvrir,body.pres #rose,body.pres #fiche,body.pres #bu
   <button role="tab" id="t-etat" aria-controls="p-etat" aria-selected="false">État présumé</button>
   <button role="tab" id="t-nature" aria-controls="p-nature" aria-selected="false">Nature</button>
   <button role="tab" id="t-tensions" aria-controls="p-tensions" aria-selected="false">Tensions</button>
+  <button role="tab" id="t-verifier" aria-controls="p-verifier" aria-selected="false">Vérifier un projet</button>
  </div>
 
  <section class="page" id="p-lire" role="tabpanel" aria-labelledby="t-lire">
@@ -201,7 +228,22 @@ body.pres aside,body.pres #ouvrir,body.pres #rose,body.pres #fiche,body.pres #bu
   <p class="note">Cliquez sur une tension pour voler jusqu'aux textes en cause ; leur lien est tracé en rose.</p>
   <div class="lst" id="tens"></div>
  </section>
+
+ <section class="page" id="p-verifier" role="tabpanel" aria-labelledby="t-verifier" hidden>
+  <h2>Un nouveau texte crée-t-il des tensions ?</h2>
+  <p class="intro">Collez un projet de loi, de décret ou d'arrêté, ou seulement un extrait. L'outil cherche, parmi les quelque 110 000 articles présumés en vigueur, ceux qui traitent du même sujet, puis dit s'il y a <b>conflit</b> ou <b>doublon</b>, et s'il faut <b>abroger</b> ou <b>modifier</b> un texte existant, ou <b>revoir le projet</b>.</p>
+  <p class="note">Le projet apparaît ensuite dans l'univers comme une étoile dorée, reliée aux textes qu'il touche : rose pour un conflit, ocre pour un doublon, turquoise pâle pour un texte compatible.</p>
+  <textarea id="v-texte" placeholder="Article 1 : …&#10;Article 2 : …" aria-label="Texte du projet"></textarea>
+  <div class="v-ligne">
+   <select id="v-nature" aria-label="Nature du projet"><option>loi organique</option><option selected>loi</option><option>ordonnance</option><option>décret</option><option>arrêté</option><option>décision</option></select>
+   <input id="v-titre" placeholder="Titre du projet (facultatif)" aria-label="Titre du projet">
+  </div>
+  <div class="row" style="flex-wrap:wrap"><button id="v-go">Vérifier</button><span class="note v-ex">Exemples : <a data-ex="exequatur">exequatur</a> · <a data-ex="mgf">mutilations</a> · <a data-ex="essai">période d'essai</a></span></div>
+  <div id="v-etat" class="note" aria-live="polite"></div>
+  <div id="v-res"></div>
+ </section>
 </aside>
+<button id="deplier" aria-controls="panneau" aria-expanded="false">Ouvrir le panneau</button>
 <button id="ouvrir" aria-controls="panneau" aria-expanded="false">Explorer</button>
 <section id="fiche" aria-live="polite"><button id="fermer" aria-label="Fermer la fiche">×</button><div id="fc"></div></section>
 <div id="bulle"></div>
@@ -249,7 +291,7 @@ const cam=new THREE.PerspectiveCamera(55,1,5,60000);
 const ctl=new THREE.OrbitControls(cam,rendu.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.rotateSpeed=.55;ctl.zoomSpeed=1.1;ctl.screenSpacePanning=true;ctl.autoRotate=!reduit;ctl.autoRotateSpeed=.35;ctl.minDistance=40;ctl.maxDistance=20000;
 ctl.addEventListener('start',()=>{arreterRotation();if(pres&&!pres.pause)$('#p-pause').click()});
 function arreterRotation(){ctl.autoRotate=false;$('#tourner').setAttribute('aria-pressed','false')}
-const decal=()=>innerWidth>820&&!document.body.classList.contains('pres')?380:0;
+const decal=()=>innerWidth>820&&!document.body.classList.contains('pres')&&!document.body.classList.contains('replie')?380:0;
 function taille(){const W=innerWidth,H=innerHeight;rendu.setSize(W,H);const bas=document.body.classList.contains('pres')?Math.min(H*.4,($('#pres').offsetHeight||170)+30):0;cam.aspect=(W+decal())/(H+bas);cam.setViewOffset(W+decal(),H+bas,decal(),bas,W,H);cam.updateProjectionMatrix();if(pts)pts.material.uniforms.echelle.value=H*rendu.getPixelRatio()/2/Math.tan(cam.fov*Math.PI/360)}
 addEventListener('resize',()=>{taille();tailles=null});
 
@@ -290,6 +332,33 @@ function majLiens(){
 }
 function toutMaj(){calcDim();majAlpha();majLiens()}
 
+// ── projet vérifié : étoile dorée et ses liens ──
+let projet=null,projObj=null,lignesProj=null,projLab=null,idIndex=null;
+const VCOUL={conflit:'#ff3fa4',doublon:'#e7a95a',complementaire:'#2ad4c9',sans_rapport:'#56607a',erreur:'#56607a',attente:'#8fa3d9'};
+function etoileDe(e){if(!idIndex){idIndex=new Map();T.forEach((t,i)=>idIndex.set(t[0],i))}
+ if(typeof e.texte_id==='number'&&idIndex.has(e.texte_id))return idIndex.get(e.texte_id);
+ if(e.code){const n=String(e.code).toLowerCase(),c=D.codes.find(c=>c.nom.toLowerCase()===n);if(c&&c.i>=0)return c.i}return -1}
+function construireProjet(){if(projObj)return;const tx=texHalo();projObj=new THREE.Group();
+ const h=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,color:0xffd166,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.95}));h.scale.setScalar(420);
+ const c=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,color:0xffffff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));c.scale.setScalar(110);
+ projObj.add(h,c);projObj.visible=false;scene.add(projObj);
+ lignesProj=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false}));lignesProj.frustumCulled=false;scene.add(lignesProj);
+ projLab=document.createElement('div');projLab.className='proj';projLab.textContent='Projet';$('#etiq').appendChild(projLab)}
+function placerProjet(){construireProjet();const toutes=projet.liens.filter(l=>l.i>=0),graves=toutes.filter(l=>l.verdict==='conflit'||l.verdict==='doublon'),etoiles=graves.length?graves:toutes;if(!etoiles.length){projObj.visible=false;return}
+ const c=new THREE.Vector3();let w=0;for(const l of etoiles){const k=l.verdict==='conflit'||l.verdict==='doublon'?3:1;c.x+=P[l.i*3]*k;c.y+=P[l.i*3+1]*k;c.z+=P[l.i*3+2]*k;w+=k}c.multiplyScalar(1/w);
+ let r=0;for(const l of etoiles)r=Math.max(r,c.distanceTo(new THREE.Vector3(P[l.i*3],P[l.i*3+1],P[l.i*3+2])));
+ projet.pos=c.clone().add(new THREE.Vector3(0,Math.max(160,r*.25),0));projet.r=r;projObj.position.copy(projet.pos);projObj.visible=true;majProjet()}
+function majProjet(){if(!projet||!lignesProj)return;const pos=[],col=[],c=new THREE.Color(),p=projet.pos;
+ for(const l of projet.liens){if(l.i<0||!p)continue;const v=l.verdict||'attente';c.set(VCOUL[v]||VCOUL.attente);const k=v==='conflit'||v==='doublon'?1:v==='complementaire'?.45:v==='attente'?.35:.18;
+  pos.push(p.x,p.y,p.z,P[l.i*3],P[l.i*3+1],P[l.i*3+2]);col.push(c.r*k,c.g*k,c.b*k,c.r*k,c.g*k,c.b*k)}
+ lignesProj.geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));lignesProj.geometry=g;
+ const garder=new Set(projet.liens.filter(l=>l.i>=0&&l.verdict!=='sans_rapport').map(l=>l.i));
+ focus={cle:'verifier:projet',test:i=>garder.has(i),lib:'Projet'};toutMaj()}
+function voirProjet(){if(!projet||!projet.pos)return;const pts=[projet.pos,...projet.liens.filter(l=>l.i>=0&&(l.verdict==='conflit'||l.verdict==='doublon')).map(l=>new THREE.Vector3(P[l.i*3],P[l.i*3+1],P[l.i*3+2]))];
+ const c=new THREE.Vector3();for(const q of pts)c.add(q);c.multiplyScalar(1/pts.length);let r=0;for(const q of pts)r=Math.max(r,c.distanceTo(q));
+ const dir=cam.position.clone().sub(ctl.target).normalize();voler(c,c.clone().add(dir.multiplyScalar(Math.max(800,r*2.8))))}
+function effacerProjet(){projet=null;if(projObj)projObj.visible=false;if(projLab)projLab.style.display='none';if(lignesProj){lignesProj.geometry.dispose();lignesProj.geometry=new THREE.BufferGeometry()}if(focus&&focus.cle==='verifier:projet'){focus=null;toutMaj()}}
+
 // ── étiquettes ──
 let labs=[],codLabs=[];const anneaux=[document.createElement('div'),document.createElement('div')];
 function etiquettes(){
@@ -322,6 +391,8 @@ function majEtiquettes(){
   d.style.display='';d.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%) scale('+sc.toFixed(2)+')';d.style.zIndex=Math.round(10000-dist/10);
   d.style.opacity=domSel>=0&&domSel!==k?.55:1;d.classList.toggle('on',domSel===k)}
  for(const [i,d] of codLabs){const x=P[i*3],y=P[i*3+1],z=P[i*3+2],dist=cp.distanceTo(v3.set(x,y,z));const p=(dist<2200||i===sel)&&vis[i]&&!(sel>=0&&dim[i])?projeter(x,y,z):null;if(!p||zones.some(z=>p[0]>z[0]-60&&p[0]<z[2]+60&&p[1]>z[1]&&p[1]<z[3]+30)){d.style.display='none';continue}d.style.display='';d.style.transform='translate('+p[0]+'px,'+(p[1]-14)+'px) translate(-50%,-100%)'}
+ if(projObj){projObj.visible=!!(projet&&projet.pos)&&!pres;lignesProj.visible=!pres}
+ if(projLab){const p=projet&&projet.pos&&!pres?projeter(projet.pos.x,projet.pos.y,projet.pos.z):null;if(p){projLab.style.display='block';projLab.style.transform='translate('+p[0]+'px,'+(p[1]-22)+'px) translate(-50%,-100%)'}else projLab.style.display='none'}
  (pres&&pres.marques||[sel,survol]).forEach((i,n)=>{const a=anneaux[n];const p=i>=0?projeter(P[i*3],P[i*3+1],P[i*3+2]):null;if(!p){a.style.display='none';return}a.style.display='block';a.style.transform='translate('+p[0]+'px,'+p[1]+'px)'});
 }
 
@@ -461,9 +532,10 @@ function majPlus(){$('#m-plus').innerHTML=mode==='domaine'?'<h2>Domaines les plu
  mode==='note'?'<h2>Les codes et leur note</h2><p class="note">Le code est noté sur 100 : actualité, cohérence interne, décrets d\'application trouvés, conflits avec d\'autres textes (25 points chacun). PC : copie locale ; JO : texte du Journal officiel.</p><div class="lst" id="codes">'+codesH+'</div>':''}
 $('#m-plus').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d){choisirDom(+d.dataset.k);return}const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;choisir(i);allerA(i);fermerPanneauMobile()}});
 function changerMode(m){mode=m;for(const x of $('#modes').children)x.setAttribute('aria-pressed',x.dataset.m===m);majCouleurs();majAlpha()}
-function ouvrirOnglet(o){onglet=o;for(const b of document.querySelectorAll('.onglets button')){const on=b.id==='t-'+o;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on}
+function ouvrirOnglet(o){onglet=o;if(projet&&o==='verifier'&&!focus)majProjet();for(const b of document.querySelectorAll('.onglets button')){const on=b.id==='t-'+o;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on}
  if(o==='etat'||o==='nature')changerMode(o);
  if(focus&&!focus.cle.startsWith((o==='couleurs'?mode:o==='lire'?'epoque':o)+':')){focus=null;toutMaj()}
+ if(projObj)projObj.visible=!!(projet&&projet.pos);
  majOnglet();$('#panneau').scrollTop=0}
 $('.onglets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ouvrirOnglet(b.id.slice(2))});
 $('.onglets').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...document.querySelectorAll('.onglets button')],i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true'),j=(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length;ouvrirOnglet(bs[j].id.slice(2));bs[j].focus()});
@@ -477,7 +549,52 @@ $('#annee').addEventListener('input',e=>{anneeMax=+e.target.value;$('#anlib').te
 $('#jouer').addEventListener('click',()=>{if(jeu){clearInterval(jeu);jeu=null;$('#jouer').textContent="Voir l'univers naître";return}$('#jouer').textContent='Arrêter';let a=1880;
  jeu=setInterval(()=>{a+=1;anneeMax=a;$('#annee').value=a;$('#anlib').textContent='Textes publiés jusqu\'en '+a;calcVis();toutMaj();majPlusTard();if(a>=2026){clearInterval(jeu);jeu=null;$('#jouer').textContent="Voir l'univers naître"}},90)});
 const ouv=$('#ouvrir');ouv.addEventListener('click',()=>{const on=$('#panneau').classList.toggle('on');ouv.setAttribute('aria-expanded',on);ouv.textContent=on?'Fermer':'Explorer'});
+function replier(on){document.body.classList.toggle('replie',on);$('#replier').setAttribute('aria-expanded',!on);$('#deplier').setAttribute('aria-expanded',!on);taille();tailles=null;(on?$('#deplier'):$('#q')).focus()}
+$('#replier').addEventListener('click',()=>replier(true));$('#deplier').addEventListener('click',()=>replier(false));
 function fermerPanneauMobile(){if(innerWidth<=820){$('#panneau').classList.remove('on');ouv.setAttribute('aria-expanded','false');ouv.textContent='Explorer'}}
+
+// ── vérifier un projet ──
+const VERIF='http://127.0.0.1:8093/api/analyser';
+const VEX={exequatur:['décret',"Décret fixant la procédure d'exequatur des sentences arbitrales entre commerçants","Article 1 : Le présent décret fixe la procédure d'exequatur des sentences arbitrales rendues entre commerçants.\nArticle 2 : L'ordonnance qui refuse l'exequatur d'une sentence arbitrale peut être frappée d'appel devant le Premier président de la Cour d'appel dans un délai d'un mois à compter de sa notification."],
+ mgf:['décret',"Décret relatif à la répression des mutilations génitales féminines","Article 1 : Les mutilations génitales féminines sont punies de deux ans d'emprisonnement et de 200 000 FDJ d'amende.\nArticle 2 : Toute personne qui, ayant connaissance d'une mutilation génitale, ne la dénonce pas aux autorités est punie d'une amende de 20 000 FDJ."],
+ essai:['loi',"Loi relative au contrat de travail à l'essai","Article 1 : La période d'essai ne peut excéder un mois pour les ouvriers et employés, et trois mois pour les cadres et agents de maîtrise. Elle n'est pas renouvelable.\nArticle 2 : Pendant la période d'essai, chacune des parties peut rompre le contrat sans préavis ni indemnité."]};
+const VVERD={conflit:'Conflit',doublon:'Doublon',complementaire:'Compatible',sans_rapport:'Sans rapport',erreur:'Non jugé'};
+const VACT={abroger_existant:'Abroger le texte existant',modifier_existant:'Modifier le texte existant',revoir_projet:'Revoir le projet',aucune:'Rien à faire'};
+let vcands=[],vjuges=0,vt0=0,vmin=null;
+document.querySelectorAll('.v-ex a').forEach(a=>a.addEventListener('click',()=>{const e=VEX[a.dataset.ex];$('#v-nature').value=e[0];$('#v-titre').value=e[1];$('#v-texte').value=e[2]}));
+function vEtat(m,part){$('#v-etat').innerHTML=esc(m)+(part!=null?'<div class="v-barre"><i style="width:'+Math.round(part*100)+'%"></i></div>':'')}
+function vNomEx(c){const e=c.existant;return (e.titre||'texte').replace(/\s+/g,' ').slice(0,130)+(e.article?', art. '+e.article:'')+(e.date?' ('+e.date.slice(0,4)+')':'')}
+function vRendre(fin){
+ const faits=vcands.filter(c=>c.jugement),prob=faits.filter(c=>c.jugement.verdict==='conflit'||c.jugement.verdict==='doublon').sort((a,b)=>b.jugement.gravite-a.jugement.gravite),autres=vcands.filter(c=>!prob.includes(c));
+ let h='';
+ if(fin){const s=fin;h+='<div class="v-tuiles"><div><b>'+s.conflits+'</b><span>conflit'+(s.conflits>1?'s':'')+'</span></div><div><b>'+s.doublons+'</b><span>doublon'+(s.doublons>1?'s':'')+'</span></div><div><b>'+(s.a_abroger.length+s.a_modifier.length)+'</b><span>texte(s) à abroger ou modifier</span></div><div><b>'+s.projet_a_revoir.length+'</b><span>point(s) où revoir le projet</span></div></div>';
+  if(projet&&projet.pos)h+='<button class="lien-btn" id="v-voir">Voir le projet dans l\'univers</button> <button class="lien-btn" id="v-eff">Retirer le projet</button>';
+  if(!prob.length&&s.juges)h+='<p class="intro">Aucun conflit ni doublon parmi les '+s.juges+' textes les plus proches.</p>';
+  if(s.dispositions_finales.length)h+='<h2>Projet de dispositions finales</h2><p class="note">À vérifier, numéros compris.</p><div class="v-dispo">'+esc(s.dispositions_finales.join('\n\n'))+'</div>'}
+ if(prob.length)h+='<h2>Conflits et doublons</h2>'+prob.map(c=>{const j=c.jugement,col=VCOUL[j.verdict];
+  return '<div class="v-carte" style="--c:'+col+'">'+(c.etoile>=0?'<button class="v-t" data-i="'+c.etoile+'">'+esc(vNomEx(c))+'</button>':'<b style="font-size:13.5px">'+esc(vNomEx(c))+'</b>')+
+   '<div class="v-p"><span style="--c2:'+col+'">'+esc(VVERD[j.verdict])+'</span><span style="--c2:#2ad4c9">'+esc(VACT[j.action]||j.action)+'</span>'+(c.hierarchie==='inferieur'?'<span style="--c2:#b48cff">Projet de rang inférieur</span>':'')+'</div>'+
+   '<p>'+esc(j.explication)+'</p>'+(j.redaction?'<div class="v-dispo">'+esc(j.redaction)+'</div>':'')+'</div>'}).join('');
+ if(autres.length)h+='<h2>'+(fin?'Textes proches sans conflit':'Textes proches')+' ('+autres.length+')</h2>'+autres.map(c=>'<div class="v-loin">'+(c.jugement?esc(VVERD[c.jugement.verdict]||'')+' · ':'')+(c.etoile>=0?'<button data-i="'+c.etoile+'">'+esc(vNomEx(c))+'</button>':esc(vNomEx(c)))+'</div>').join('');
+ if(fin)h+='<p class="note" style="margin-top:14px">'+vcands.length+' textes proches examinés en '+fin.duree_s+' s. Pistes à faire vérifier par un juriste.</p>';
+ $('#v-res').innerHTML=h;
+ if(fin&&$('#v-voir')){$('#v-voir').onclick=()=>{majProjet();voirProjet();fermerPanneauMobile()};$('#v-eff').onclick=()=>{effacerProjet();vRendre(fin)}}}
+function vTraiter(ev){
+ if(ev.etape==='erreur'){vEtat(ev.message);return}
+ if(ev.etape==='candidats'){vcands=ev.liste.map(c=>Object.assign(c,{etoile:etoileDe(c.existant)}));
+  projet={liens:vcands.map(c=>({i:c.etoile,verdict:null}))};choisir(-1);domSel=-1;placerProjet();voirProjet();
+  clearInterval(vmin);vmin=setInterval(()=>vEtat('Examen de '+vcands.length+' textes proches… '+vjuges+'/'+vcands.length+' · '+Math.round((Date.now()-vt0)/1000)+' s',.1+.9*vjuges/Math.max(1,vcands.length)),500);vRendre(null)}
+ else if(ev.etape==='jugement'){const c=vcands[ev.i];c.jugement=ev.jugement;projet.liens[ev.i].verdict=ev.jugement.verdict;vjuges++;majProjet();vRendre(null)}
+ else if(ev.etape==='fin'){clearInterval(vmin);vEtat('Analyse terminée.');placerProjet();majProjet();vRendre(ev.synthese);voirProjet();$('#v-etat').scrollIntoView({block:'start',behavior:reduit?'auto':'smooth'})}}
+async function verifier(){const texte=$('#v-texte').value.trim();if(texte.length<30){vEtat('Collez au moins une phrase du projet.');return}
+ $('#v-go').disabled=true;vcands=[];vjuges=0;vt0=Date.now();$('#v-res').innerHTML='';effacerProjet();vEtat('Recherche des textes proches…',.03);
+ try{const r=await fetch(VERIF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texte,nature:$('#v-nature').value,titre:$('#v-titre').value})});
+  if(!r.ok)throw new Error('réponse '+r.status);const lec=r.body.getReader(),dec=new TextDecoder();let tampon='';
+  for(;;){const {value,done}=await lec.read();if(done)break;tampon+=dec.decode(value,{stream:true});let k;while((k=tampon.indexOf('\n'))>=0){const l=tampon.slice(0,k);tampon=tampon.slice(k+1);if(l.trim())vTraiter(JSON.parse(l))}}
+ }catch(e){vEtat('Le service de vérification ne répond pas pour le moment.')}
+ finally{$('#v-go').disabled=false;clearInterval(vmin)}}
+$('#v-go').addEventListener('click',verifier);
+$('#v-res').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;choisir(i);allerA(i,700);fermerPanneauMobile()}});
 
 // ── visite guidée ──
 let pres=null,dernierT=0;
